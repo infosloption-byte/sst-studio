@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { Work } from './work';
 import { instagram } from './studio';
@@ -43,6 +44,7 @@ export function Gallery({ work }: { work: Work[] }) {
         }}>
         {active && <div className="lightbox-inner">
           <div className="lightbox-top"><div><strong>{active.title}</strong><a className="photo-credit" href={active.source.href}>Photo source · {active.source.name}</a></div><button type="button" className="icon-button" aria-label="Close image" onClick={() => dialog.current?.close()}>×</button></div>
+          <Link className="underlink" href={'/work/'+active.id} onClick={()=>dialog.current?.close()}>View project ↗</Link>
           <div className="lightbox-image"><Image src={active.src} alt={active.alt} fill sizes="90vw" /></div>
           {filtered.length > 1 && <div className="lightbox-nav">
             <button type="button" className="icon-button" aria-label="Previous image" onClick={() => move(-1)}>←</button>

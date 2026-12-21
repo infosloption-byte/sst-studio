@@ -1,17 +1,32 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Navigation } from './navigation';
+import { instagram, threads, email } from './studio';
 import './globals.css';
 
-const title = 'Southern Star Tattoo | Tattoos & Piercing in Sri Lanka';
-const description = 'Explore work from Southern Star Tattoo, an award-winning tattoo and piercing shop in Hikkaduwa and Kadawatha. Find a studio and book on WhatsApp.';
-
 export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: 'website', siteName: 'Southern Star Tattoo' },
-  twitter: { card: 'summary', title, description },
+  metadataBase: new URL('https://sst-studio-seven.vercel.app'),
+  title: { default: 'Southern Star Tattoo | Sri Lanka', template: '%s | Southern Star Tattoo' },
+  description: 'Award-winning tattoo and piercing studio in Hikkaduwa and Kadawatha, Sri Lanka. Explore our work and arrange your consultation.',
+  icons: { icon: '/logo.webp' },
+  openGraph: { siteName: 'Southern Star Tattoo', type: 'website', images: ['/logo.webp'] },
 };
-
 export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>
+    <a className="skip" href="#main">Skip to content</a>
+    <Navigation />
+    <main id="main">{children}</main>
+    <footer className="footer shell">
+      <div className="footer-cta"><div><p className="eyebrow">Make it personal.</p><h2>YOUR SKIN.<br/>YOUR STORY.</h2></div><Link href="/booking" className="round-link" aria-label="Book a consultation">↗</Link></div>
+      <div className="footer-grid">
+        <Link href="/" aria-label="Southern Star Tattoo home"><Image src="/logo.webp" width={124} height={130} alt="Southern Star Tattoo" /></Link>
+        <div><p className="eyebrow">Explore</p><Link href="/work">Our work</Link><Link href="/tattoo-styles">Tattoo styles</Link><Link href="/piercing">Piercing</Link><Link href="/studio">The studio</Link></div>
+        <div><p className="eyebrow">Information</p><Link href="/artists">Artists</Link><Link href="/aftercare">Aftercare</Link><Link href="/journal">Journal</Link><Link href="/booking">Contact & booking</Link></div>
+        <div><p className="eyebrow">Connect</p><a href={instagram}>Instagram ↗</a><a href={threads}>Threads ↗</a><a href={'mailto:'+email}>Email ↗</a><a href="tel:+94771049485">+94 77 104 9485</a></div>
+      </div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} Southern Star Tattoo</span><span>Hikkaduwa • Kadawatha, Sri Lanka</span><a href="#main">Back to top ↑</a></div>
+    </footer>
+  </body></html>;
 }

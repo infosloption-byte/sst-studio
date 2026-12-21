@@ -1,0 +1,4 @@
+import type {Metadata} from 'next';
+import {PageHeading,EditorialSection,Locations} from '../components';
+export const metadata:Metadata={title:'Aftercare'};
+export default function Care(){return <><PageHeading label="Studio information" title="Aftercare" description="Your artist or piercer will explain the aftercare instructions specific to your procedure. Keep their contact details handy."/><EditorialSection title="Ask before you leave."><p>Ask your artist for written guidance on caring for your new tattoo or piercing, what to avoid while healing, and when to return for a follow-up.</p><p>If you have concerns about healing, contact a qualified healthcare professional for medical advice. For routine studio questions, reach out directly.</p></EditorialSection><section className="shell section"><Locations/></section></>}

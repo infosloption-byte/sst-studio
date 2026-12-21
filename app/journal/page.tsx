@@ -1,0 +1,6 @@
+import type {Metadata} from 'next';
+import Link from 'next/link';
+import {PageHeading,EditorialSection} from '../components';
+import {instagram} from '../studio';
+export const metadata:Metadata={title:'Journal'};
+export default function Journal(){return <><PageHeading label="Notes from Southern Star" title="Journal" description="Ideas, inspiration and useful notes for planning your next piece."/><EditorialSection title="Preparing your idea."><p>Collect a few reference images, consider the placement and approximate size, and think about what makes the design meaningful to you. You don't need to arrive with a finished design.</p><Link className="underlink" href="/booking">Talk to the studio ↗</Link></EditorialSection><EditorialSection title="Finding your style."><p>Look at different approaches to line, contrast and composition. Explore the portfolio and note which pieces you connect with before your consultation.</p><Link className="underlink" href="/tattoo-styles">Explore tattoo styles ↗</Link></EditorialSection><EditorialSection title="Studio updates."><p>For the latest artwork, studio news and availability, follow Southern Star Tattoo on Instagram.</p><a className="underlink" href={instagram}>Follow Southern Star ↗</a></EditorialSection></>}
