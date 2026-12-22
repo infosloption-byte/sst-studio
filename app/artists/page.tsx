@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {PageHeading} from '../components';
@@ -16,9 +15,9 @@ export default function Artists(){
       cta="Explore the portfolio"
     />
     <section className="artist-profile shell">
-      <div className="artist-profile-image">
-        <Image src="/work/studio-hero.webp" alt="Southern Star Tattoo creative studio" fill sizes="(max-width: 760px) 100vw, 48vw"/>
-        <span className="artist-image-note">Southern Star Tattoo · Sri Lanka</span>
+      <div className="artist-profile-portrait" role="img" aria-label="Artist profile for Rukshan, also known as Loku Malli">
+        <span className="artist-portrait-monogram">R</span>
+        <span className="artist-portrait-caption"><strong>Rukshan</strong><small>LOKU MALLI · MASTER ARTIST</small></span>
       </div>
       <div className="artist-profile-copy">
         <p className="eyebrow">Meet the artist</p>
