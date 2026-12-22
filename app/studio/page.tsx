@@ -1,6 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type {Metadata} from 'next';
-import {PageHeading,Locations,HeadingCopy} from '../components';
+import {PageHeading,Locations} from '../components';
 
 export const metadata:Metadata={title:'The Studio',description:'Discover Southern Star Tattoo, established in 2010, with studios in Hikkaduwa and Kadawatha, Sri Lanka.'};
 
@@ -25,17 +26,27 @@ export default function Studio(){
     </section>
 
     <section className="studio-culture shell">
-      <div className="studio-culture-image studio-culture-image-main">
-        <Image src="/work/studio-interior.webp" alt="Interior of a Southern Star Tattoo studio" fill sizes="(max-width: 760px) 100vw, 58vw"/>
+      <div className="studio-culture-image">
+        <Image src="/work/studio-interior.webp" alt="Interior of a Southern Star Tattoo studio" fill sizes="(max-width: 980px) 100vw, 56vw"/>
       </div>
       <div className="studio-culture-copy">
         <p className="eyebrow">A space for creativity</p>
         <h2>A little world of tattoo culture.</h2>
-        <p>Our studios are a treasure trove of tattoo art, memorabilia and sculptures collected from around the world. Each piece adds to an atmosphere built around creativity, curiosity and the history of tattooing.</p>
-        <p>Different artists bring different strengths. We help match each client with an artist whose experience and preferred categories are right for the design they have in mind.</p>
-      </div>
-      <div className="studio-culture-image studio-culture-image-secondary">
-        <Image src="/work/studio-hero.webp" alt="Tattoo-inspired artwork in the Southern Star Tattoo studio" fill sizes="(max-width: 760px) 100vw, 42vw"/>
+        <p className="studio-culture-lead">Our studio is a treasure trove of tattoo art, memorabilia and sculptures collected from around the world, creating a unique atmosphere inspired by creativity and tattoo culture.</p>
+        <ul className="studio-highlights">
+          <li>
+            <h3>Tattoo &amp; piercing since 2010</h3>
+            <p>Our experienced artists deliver quality artwork, safe practices and friendly service. We proudly welcome clients in both Hikkaduwa and Kadawatha.</p>
+          </li>
+          <li>
+            <h3>Different artists, different categories</h3>
+            <p>Our talented artists specialise in different tattoo styles, helping every client find the right artist for their preferred design.</p>
+          </li>
+          <li>
+            <h3>Award-winning artists</h3>
+            <p>We are proud of our award-winning artists and their creativity, artistic skill and dedication to delivering exceptional tattoos.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -58,10 +69,22 @@ export default function Studio(){
       </div>
     </section>
 
-    <section className="studio-visit-note shell">
-      <p className="eyebrow">A small request</p>
-      <h2>Come as you are.<br/><span>Bring your idea.</span></h2>
-      <div><p>Our studios can get busy and space is limited, so we kindly ask each client to bring no more than one accompanying guest. Thank you for understanding and helping us keep the studio comfortable for everyone.</p><HeadingCopy description="Ready to talk through your design?" href="/booking" cta="Book a consultation"/></div>
+    <section className="studio-visit-note shell" aria-labelledby="visit-note-title">
+      <div className="studio-visit-invite">
+        <p className="eyebrow">Plan your visit</p>
+        <h2 id="visit-note-title">Come as you are.<br/><span>Bring your idea.</span></h2>
+        <p>Ready to talk through your design? Tell us what you have in mind and we will help you find the right artist.</p>
+        <div className="actions">
+          <Link className="button" href="/booking">Book a consultation ↗</Link>
+          <Link className="underlink" href="/work">See our work ↗</Link>
+        </div>
+      </div>
+      <aside className="studio-guest-note">
+        <p className="eyebrow">A small request</p>
+        <strong aria-hidden="true">+1</strong>
+        <h3>One guest per client</h3>
+        <p>As our studio can get busy and space is limited, we kindly ask you to bring no more than one accompanying guest. Thank you for your understanding.</p>
+      </aside>
     </section>
   </>;
 }

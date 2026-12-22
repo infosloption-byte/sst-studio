@@ -717,14 +717,18 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .studio-story h2,.studio-culture h2,.studio-values h2,.studio-location-heading h2,.studio-visit-note h2,.artist-profile h2,.artist-approach h2{font-size:clamp(2.8rem,5.5vw,5.8rem);margin-top:1rem}
 .studio-story h2 span,.studio-culture h2 span,.studio-values h2 span,.studio-location-heading h2 span,.studio-visit-note h2 span,.artist-profile h2 span,.artist-approach h2 span{color:var(--red)}
 .studio-story-body{display:flex;flex-direction:column;gap:1.1rem;align-self:end;color:var(--muted);font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.8;max-width:62ch}
-.studio-culture{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto auto;gap:1rem;padding-block:clamp(3rem,6vw,6rem)}
-.studio-culture-image{position:relative;min-height:280px;overflow:hidden;background:var(--panel)}
+.studio-culture{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1rem,2vw,2rem);padding-block:clamp(3rem,6vw,6rem)}
+.studio-culture-image{position:relative;min-height:610px;overflow:hidden;background:var(--panel)}
 .studio-culture-image img{object-fit:cover}
-.studio-culture-image-main{grid-row:span 2;min-height:610px}
-.studio-culture-image-secondary{min-height:250px}
 .studio-culture-copy{padding:clamp(1rem,2.5vw,2.5rem);align-self:center}
 .studio-culture-copy h2{margin:.8rem 0 1rem}
-.studio-culture-copy p:not(.eyebrow){color:var(--muted);line-height:1.75;margin-top:.8rem}
+.studio-culture-copy p:not(.eyebrow){color:var(--muted);line-height:1.75}
+.studio-culture-copy h2{font-size:clamp(2.8rem,4.6vw,5.2rem)}
+.studio-culture-lead{font-size:clamp(1rem,1.25vw,1.15rem)}
+.studio-highlights{list-style:none;margin:1.8rem 0 0;padding:0}
+.studio-highlights li{border-top:1px solid var(--line);padding:1.3rem 0}
+.studio-highlights li:last-child{padding-bottom:0}
+.studio-highlights h3{font-size:clamp(1.5rem,2vw,2rem);line-height:1;margin-bottom:.5rem}
 .studio-values{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,7vw,7rem);padding-block:clamp(3rem,6vw,6rem);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .studio-value-list article{display:grid;grid-template-columns:42px 1fr;gap:1rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
 .studio-value-list article:first-child{padding-top:0}
@@ -744,10 +748,15 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .studio-locations-section .location .button{background:var(--black);border-color:var(--black);color:var(--white)}
 .studio-locations-section .location .button:hover{background:var(--red);border-color:var(--red);color:var(--black)}
 .studio-locations-section .location .underlink:hover{color:#944845}
-.studio-visit-note{display:grid;grid-template-columns:.9fr 1.1fr;gap:2rem;padding-block:clamp(3rem,7vw,7rem)}
-.studio-visit-note h2{margin-top:.8rem}
-.studio-visit-note>div{align-self:end;max-width:60ch}
-.studio-visit-note>div>p{color:var(--muted);line-height:1.75;margin-bottom:1.4rem}
+.studio-visit-note{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:clamp(3rem,6vw,6rem);border:1px solid var(--line)}
+.studio-visit-invite{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(1.5rem,4.5vw,4.5rem)}
+.studio-visit-invite h2{margin:1rem 0 1.4rem}
+.studio-visit-invite>p:not(.eyebrow){color:var(--muted);line-height:1.75;max-width:48ch}
+.studio-visit-invite .actions{margin-top:1.8rem;gap:1.6rem}
+.studio-guest-note{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.5rem,3.5vw,3.5rem);background:var(--panel);border-left:1px solid var(--line)}
+.studio-guest-note strong{font:800 clamp(6rem,10vw,10rem)/.9 var(--display);color:var(--red);margin:1.2rem 0 1rem}
+.studio-guest-note h3{font-size:clamp(1.8rem,2.6vw,2.6rem);margin-bottom:.8rem}
+.studio-guest-note>p:not(.eyebrow){color:var(--muted);line-height:1.75;max-width:48ch}
 .artist-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(2.5rem,5vw,5rem)}
 .artist-profile-image{position:relative;min-height:clamp(400px,53vw,700px);background:var(--panel);overflow:hidden}
 .artist-profile-image img{object-fit:cover;filter:grayscale(1);object-position:center 35%}
@@ -761,16 +770,20 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .artist-approach-copy{align-self:end;max-width:60ch}
 .artist-approach-copy p{color:var(--muted);line-height:1.8;margin-bottom:1rem}
 @media(max-width:760px){
- .studio-story,.studio-values,.studio-visit-note,.artist-profile,.artist-approach{grid-template-columns:minmax(0,1fr);gap:1.5rem}
- .studio-culture{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:.75rem}
- .studio-culture-image-main{grid-row:auto;min-height:clamp(300px,95vw,520px)}
- .studio-culture-image-secondary{min-height:230px}
+ .studio-story,.studio-values,.artist-profile,.artist-approach{grid-template-columns:minmax(0,1fr);gap:1.5rem}
  .studio-location-heading{grid-template-columns:minmax(0,1fr);gap:1rem}
  .studio-locations-section .location-grid{grid-template-columns:minmax(0,1fr)}
  .artist-profile-image{min-height:clamp(360px,110vw,560px)}
  .artist-profile-copy{padding-bottom:1rem}
 }
 
+@media(max-width:980px){
+ .studio-culture{grid-template-columns:minmax(0,1fr)}
+ .studio-culture-image{min-height:clamp(300px,70vw,520px)}
+ .studio-visit-note{grid-template-columns:minmax(0,1fr)}
+ .studio-visit-invite,.studio-guest-note{padding:clamp(1.5rem,4.5vw,2.5rem)}
+ .studio-guest-note{border-left:0;border-top:1px solid var(--line)}
+}
 /* Artist portrait treatment; avoids substituting a studio photograph for the artist. */
 .artist-profile-portrait{position:relative;min-height:clamp(400px,53vw,700px);overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#38302d 0,#1b1918 46%,#101010 78%);border:1px solid var(--line)}
 .artist-portrait-monogram{font:800 clamp(15rem,32vw,30rem)/.8 var(--display);color:#e8e4db12;letter-spacing:-.08em;transform:translateY(-.06em)}
