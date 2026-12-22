@@ -12,7 +12,7 @@ export default async function ReviewsPage({searchParams}:{searchParams:Promise<{
   const token=typeof pageToken==='string'?pageToken:undefined;
   const data=await loadReviews(token);
   return <>
-    <PageHeading label="Southern Star Tattoo · Hikkaduwa" title="Reviews" description="Hear from our clients about their tattoo and piercing experiences. Explore ratings, feedback and stories shared on our Hikkaduwa Google listing." href={googleReviewsUrl} cta="See all reviews on Google"/>
+    <PageHeading label="Southern Star Tattoo · Hikkaduwa" title={["Real people.","Real stories."]} description="Hear from our clients about their tattoo and piercing experiences. Explore ratings, feedback and stories shared on our Hikkaduwa Google listing." href={googleReviewsUrl} cta="See all reviews on Google"/>
     <section className="shell reviews-page" aria-label="Google reviews">
       <div className="reviews-overview"><RatingPanel data={data}/><div className="reviews-list">
         <div className="reviews-list-head"><h2>{data.mode==='connected'?'Google reviews':'Review highlights'}<span>.</span></h2><span>{data.mode==='snapshot'?data.reviews.length+' selected summaries':data.reviews.length+' reviews on this page'}</span></div>

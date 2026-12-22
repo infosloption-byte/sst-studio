@@ -33,3 +33,6 @@ Reference: https://developers.google.com/my-business/reference/rest/v4/accounts.
 
 ## Mixed galleries
 Both Work and Tattoo Styles use an illustrated multi-select rail on desktop/tablet and a compact multi-select dialog on mobile. Selected styles use OR matching (an item matching any selected style appears once). Photo and video filters are independent. Seven curated clips use the official Southern Star Tattoo YouTube channel rather than downloaded/rehosted video; play in a privacy-enhanced iframe on demand, with an original-source link. Clip tags describe the visible tattoo thumbnails. Add or update clips in `app/portfolio-media.ts`. Images still use the existing project pages.
+
+## Interior layout and work details
+All nine main interior pages share an editorial two-line headline. The homepage uses local monochrome social platform marks and two clearly separated destination cards with directions, click-to-call, and WhatsApp. The global booking CTA includes the official social channels. All 18 portfolio items have individual detail routes, with style links, source attribution, related work, previous/next navigation, and style-prefilled booking. Photos retain their original aspect ratio and open in an accessible enlarge dialog. Videos load the official YouTube embed only after the visitor chooses play.

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Navigation } from './navigation';
+import { SocialIconLinks } from './social-icons';
 import { socialLinks, threads, email, studios, whatsapp } from './studio';
 import './globals.css';
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <div className="footer-cta"><div><p className="eyebrow">Make it personal.</p><h2>YOUR SKIN.<br/>YOUR STORY.</h2></div><div className="cta-copy">
         <p>Have a design in mind? Tell us about the placement, size and style, or ask our team about your next piercing.</p>
         <div className="actions"><Link className="button" href="/booking">Book a session ↗</Link><Link className="button outline" href="/studio">Find a studio</Link></div>
+        <SocialIconLinks/>
       </div></div>
       <div className="footer-grid">
         <Link href="/" aria-label="Southern Star Tattoo home"><Image src="/logo.webp" width={124} height={130} alt="Southern Star Tattoo" /></Link>

@@ -61,11 +61,17 @@ export function VisitGuide(){
       <div><p className="eyebrow">Booking questions</p><h2>Before your<br/>session<span>.</span></h2></div>
       <div className="visit-content"><HeadingCopy description="A little preparation helps make the most of your consultation. Here are answers to common booking questions." href="/booking" cta="Contact the studio"/><div>{questions.map(([q,a])=><details key={q} name="visit"><summary>{q}</summary><p>{a}</p></details>)}</div></div>
     </section>
-    <section className="studio-band"><div className="shell studio-choices">
-      <SectionHeading title={<>Find us<span>.</span></>} description="Visit Southern Star Tattoo in Hikkaduwa or Kadawatha. Choose a studio and get in touch to discuss your appointment." href="/studio" cta="Explore our studios"/>
-      {studios.map(s=><article key={s.name}><h3>{s.name}</h3><p>{s.address.slice(0,2).join(', ')}</p>
-        <div><a className="underlink" href={s.map}>Directions ↗</a><a className="underlink" href={whatsapp(s)}>WhatsApp ↗</a></div>
-      </article>)}
+    <section className="visit-studios" id="find-us"><div className="shell visit-studios-inner">
+      <SectionHeading title={<>Find us<span>.</span></>} description="Two studios, one Southern Star. Choose the location that works for you and speak directly with our team." href="/studio" cta="Explore our studios"/>
+      <div className="visit-studios-grid">
+        {studios.map(s=><article className="visit-studio-card" key={s.name}>
+          <div className="visit-studio-main"><div><h3>{s.name}</h3><address>{s.address[0]}<br/>{s.address.slice(1).join(', ')}</address></div>
+            <a className="visit-map-icon" href={s.map} aria-label={'Open '+s.name+' on Google Maps'} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 11-8 11S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+          </div>
+          <a className="visit-phone" href={'tel:+'+s.number}>{s.displayPhone}</a>
+          <div className="visit-studio-actions"><a className="button visit-directions" href={s.map} target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a><a className="button visit-whatsapp" href={whatsapp(s)} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a></div>
+        </article>)}
+      </div>
     </div></section>
   </>
 }
