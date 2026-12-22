@@ -15,7 +15,15 @@ export function Gallery({ work }: { work: Work[] }) {
   const touch=useRef(0);
   const dialog = useRef<HTMLDialogElement>(null);
   const matchesCategory = (item:Work, name:string) => name==='All work'||item.category===name||item.styles?.includes(name);
-  const categories = ['All work', ...styles.map(s=>s.name)].map(name=>({value:name,label:name,count:work.filter(item=>matchesCategory(item,name)).length})).filter(option=>option.count>0);
+  const categories = [
+    {value:'All work',label:'All work',count:work.length},
+    ...styles.map(style=>({
+      value:style.name,
+      label:style.name,
+      image:'/'+style.id+'.webp',
+      count:work.filter(item=>matchesCategory(item,style.name)).length
+    })).filter(option=>option.count>0)
+  ];
   const filtered = work.filter(item => matchesCategory(item,category));
   const index = filtered.findIndex(item => item.id === active?.id);
 
@@ -28,7 +36,7 @@ export function Gallery({ work }: { work: Work[] }) {
   return (
     <>
       <div className="collection-toolbar work-toolbar">
-        <CategoryPicker label="Filter by style" title="Filter portfolio" value={category} options={categories} onSelect={setCategory}/>
+        <CategoryPicker label="Filter by style" title="Filter portfolio" value={category} options={categories} visual onSelect={setCategory}/>
         <div className="collection-toolbar-end">
           <span className="portfolio-total" aria-live="polite">{filtered.length} {filtered.length===1?'work':'works'}</span>
           <div className="view-switch" role="group" aria-label="Portfolio view">

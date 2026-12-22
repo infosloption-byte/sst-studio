@@ -63,9 +63,14 @@ export function CategoryPicker({label,title,value,options,onSelect,visual=false}
         </div>
         <div className={'category-choices '+(visual?'category-choices-visual':'category-choices-filter')}>
           {options.map(option=><button key={option.value} type="button" aria-pressed={option.value===value} className="category-choice" onClick={()=>choose(option.value)}>
-            {option.image&&<span className="category-art"><Image src={option.image} alt="" fill sizes="(max-width: 360px) 37px, (max-width: 540px) 48px, 64px"/></span>}
-            <span className="category-choice-label">{option.label}</span>
-            {typeof option.count==='number'&&<span className="category-count">{option.count}</span>}
+            {option.image
+              ? <span className="category-art"><Image src={option.image} alt="" fill sizes="(max-width: 360px) 37px, (max-width: 540px) 48px, 64px"/></span>
+              : visual&&<span className="category-art category-art-all" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="7" height="7" rx=".8"/><rect x="14" y="3" width="7" height="7" rx=".8"/><rect x="3" y="14" width="7" height="7" rx=".8"/><rect x="14" y="14" width="7" height="7" rx=".8"/></svg></span>}
+            <span className="category-choice-copy">
+              <span className="category-choice-label">{option.label}</span>
+              {typeof option.count==='number'&&visual&&<span className="category-count">{option.count} {option.count===1?'work':'works'}</span>}
+            </span>
+            {typeof option.count==='number'&&!visual&&<span className="category-count">{option.count}</span>}
             <span className="category-check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
           </button>)}
         </div>
