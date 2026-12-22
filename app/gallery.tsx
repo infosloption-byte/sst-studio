@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import type { Work } from './work';
 import { instagram } from './studio';
 import { styles } from './styles-data';
+import { CategoryPicker } from './category-picker';
 
 export function Gallery({ work }: { work: Work[] }) {
   const [category, setCategory] = useState('All work');
@@ -13,8 +14,9 @@ export function Gallery({ work }: { work: Work[] }) {
   const [list,setList]=useState(false);
   const touch=useRef(0);
   const dialog = useRef<HTMLDialogElement>(null);
-  const categories = ['All work', ...styles.filter(s=>work.some(w=>w.category===s.name||w.styles?.includes(s.name))).map(s=>s.name)];
-  const filtered = work.filter(item => category === 'All work' || item.category === category || item.styles?.includes(category));
+  const matchesCategory = (item:Work, name:string) => name==='All work'||item.category===name||item.styles?.includes(name);
+  const categories = ['All work', ...styles.map(s=>s.name)].map(name=>({value:name,label:name,count:work.filter(item=>matchesCategory(item,name)).length})).filter(option=>option.count>0);
+  const filtered = work.filter(item => matchesCategory(item,category));
   const index = filtered.findIndex(item => item.id === active?.id);
 
   function move(direction: number) {
@@ -25,15 +27,16 @@ export function Gallery({ work }: { work: Work[] }) {
 
   return (
     <>
-      <div className="portfolio-tools">{categories.length > 2 && <div className="filters" aria-label="Filter portfolio">
-        {categories.map(item => (
-          <button key={item} type="button" aria-pressed={item === category} onClick={() => setCategory(item)}>{item}</button>
-        ))}
-      </div>}
-      <div className="modes">
-        <button aria-label="Grid view" aria-pressed={!list} onClick={()=>setList(false)}><svg width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg></button>
-        <button aria-label="List view" aria-pressed={list} onClick={()=>setList(true)}><svg width="18" height="18" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M0 3h18M0 9h18M0 15h18"/></svg></button>
-      </div></div>
+      <div className="collection-toolbar work-toolbar">
+        <CategoryPicker label="Filter by style" title="Filter portfolio" value={category} options={categories} onSelect={setCategory}/>
+        <div className="collection-toolbar-end">
+          <span className="portfolio-total" aria-live="polite">{filtered.length} {filtered.length===1?'work':'works'}</span>
+          <div className="view-switch" role="group" aria-label="Portfolio view">
+            <button type="button" aria-label="Grid view" aria-pressed={!list} onClick={()=>setList(false)}><svg width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M0 0h8v8H0zM10 0h8v8h-8zM0 10h8v8H0zM10 10h8v8h-8z"/></svg></button>
+            <button type="button" aria-label="List view" aria-pressed={list} onClick={()=>setList(true)}><svg width="18" height="18" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M0 3h18M0 9h18M0 15h18"/></svg></button>
+          </div>
+        </div>
+      </div>
       <div className={list?'archive rows':'archive mosaic'}>
         {filtered.map(item => (
           <button className={"work-card "+item.id} key={item.id} type="button" onClick={() => { setActive(item); dialog.current?.showModal(); }}>
