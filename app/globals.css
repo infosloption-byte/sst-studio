@@ -53,3 +53,59 @@
 .studio-note{padding:1.5rem 0}.page-heading{gap:.7rem}
 }
 @media(max-width:650px){.prints{display:flex;flex-direction:column}.prints a{aspect-ratio:1.55}.prints a:first-child{aspect-ratio:1.12}.prints a>div{padding:3rem 1rem .8rem}.prints strong{font-size:1rem}}
+
+/* Homepage slide controls */
+.cover-art{overflow:hidden}
+.cover-art img{opacity:0;transition:opacity .85s ease,transform 7s ease;filter:grayscale(.8) contrast(1.08)}
+.cover-art .show{opacity:1;transform:scale(1.045)}
+.cover-art:after{background:linear-gradient(90deg,#0b0b0b,#0b0b0bb8 22%,transparent 74%),linear-gradient(0deg,#0b0b0b,transparent 36%)}
+.slide-title{animation:rise .5s both}
+.deck,.reel-head,.switches,.steps{display:flex;align-items:center}
+.deck,.reel-head{justify-content:space-between}
+.deck{position:absolute;bottom:1.2rem;inset-inline:0}
+.switches{gap:8px}
+.switches button,.steps button{background:none;color:var(--white);height:44px;min-width:44px;display:grid;place-items:center;border:1px solid #ffffff55;font-size:1.3rem}
+.switches button:hover{background:var(--white);color:var(--black)}
+.steps button{border:0;width:clamp(44px,5vw,84px);padding:0 3px}
+.steps i{height:3px;width:100%;background:#ffffff55}
+.steps button[aria-current=true] i{background:#e77a70}
+.steps button:hover i{background:white}
+.prints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto}
+.prints a:first-child,.prints a{grid-row:auto;aspect-ratio:4/5}
+.prints a>div{padding:4rem 1rem 1rem}
+.prints a>div small{font-size:.66rem}
+.reels{padding-block:clamp(3.5rem,6vw,6rem)}
+.reel-head{margin-bottom:1.5rem}
+.rail{display:flex;gap:clamp(10px,1vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#685d56 transparent;padding-bottom:1rem;overscroll-behavior-x:contain}
+.tile{position:relative;flex:0 0 16.5%;aspect-ratio:3/4.4;scroll-snap-align:start;background:#222;border:0;color:white;padding:0;overflow:hidden;text-align:left}
+.tile:focus-visible{outline-offset:-4px}
+.tile img{object-fit:cover;transition:transform .4s}
+.tile:hover img{transform:scale(1.06)}
+.tile strong{position:absolute;inset:auto 0 0;padding:4rem .9rem 1rem;background:linear-gradient(transparent,#000e);font-size:1rem}
+.playmark{position:absolute;top:12px;left:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid #fff9;background:#1118;font-size:.72rem}
+.idea img{object-fit:contain;padding:14%}
+.consult{background:#813d39}
+.tile.consult strong{font:800 clamp(1rem,1.7vw,1.8rem)/1 var(--display);text-transform:uppercase;overflow-wrap:anywhere}
+.story-note{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:4rem 3.6rem;gap:1rem}
+.story-note img{height:40%;object-fit:contain}
+.story-note p{font-size:clamp(1rem,2vw,1.35rem);line-height:1.45}
+.story-frame{overflow:auto}
+.cta-copy{max-width:420px;width:38%;color:#cbc7bf;font-size:1.05rem;line-height:1.65}
+.cta-copy .actions{margin-top:1.3rem;gap:.8rem}
+.cta-copy .outline{background:transparent;color:var(--white);border-color:#777}
+.cta-copy .outline:hover{background:var(--white);color:#111}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-top:1px solid var(--line);padding:2rem 0}
+.branches>div>a{font:800 2rem/1 var(--display);text-transform:uppercase}
+.branches address{color:var(--muted);font-style:normal;margin:.55rem 0}
+.branches>div>div{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.86rem}
+.branches a:hover{color:var(--red)}
+@media(max-width:1000px){.tile{flex-basis:22%}.prints a>div{padding:3rem .7rem .7rem}.prints strong{font-size:1rem}.prints span{display:none}.footer-cta h2{font-size:11vw}}
+@media(max-width:760px){
+.cover-art:after{background:linear-gradient(0deg,#0b0b0b 2%,#0b0b0ba8 48%,transparent 90%)}
+.cover-copy{padding-bottom:6.5rem}.deck{bottom:.9rem}.deck .switches{gap:2px}.steps button{min-width:30px;width:10vw}
+.prints{grid-template-columns:repeat(2,minmax(0,1fr))}.prints a>div small{font-size:.56rem;letter-spacing:.1em}.prints strong{font-size:.9rem}
+.tile{flex-basis:36%}.tile strong{font-size:.87rem;padding:3rem .65rem .8rem}
+.footer-cta{flex-direction:column;align-items:flex-start;gap:1.5rem}.footer-cta h2{font-size:clamp(4rem,11vw,10rem)}.cta-copy{width:100%}.branches{grid-template-columns:1fr}
+.cta-copy .button{padding-inline:.75rem}
+}
+@media(max-width:480px){.tile{flex-basis:41%}.cover .actions{gap:.7rem}.cover .actions a{font-size:.77rem}.cover .button{padding:.65rem}.deck .switches button{min-width:40px}}
