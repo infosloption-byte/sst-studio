@@ -1,79 +1,62 @@
 'use client';
 
 import Image from 'next/image';
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
-type Option = {
-  value: string;
-  label: string;
-  image?: string;
-  count?: number;
-};
-
-type Props = {
-  label: string;
-  title: string;
-  value: string;
-  options: Option[];
-  onSelect: (value: string) => void;
-  visual?: boolean;
-};
+export type StyleOption = {value:string;label:string;image?:string;count?:number};
+type Props={label:string;title:string;values:string[];options:StyleOption[];onChange:(values:string[])=>void};
 
 export function Chevron({direction='down'}:{direction?:'down'|'left'|'right'}) {
-  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d={direction==='left'?'m15 18-6-6 6-6':direction==='right'?'m9 6 6 6-6 6':'m6 9 6 6 6-6'}/>
-  </svg>;
+  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={direction==='left'?'m15 18-6-6 6-6':direction==='right'?'m9 6 6 6-6 6':'m6 9 6 6 6-6'}/></svg>;
 }
 
-export function CategoryPicker({label,title,value,options,onSelect,visual=false}:Props) {
-  const id=useId();
-  const dialog=useRef<HTMLDialogElement>(null);
-  const [open,setOpen]=useState(false);
-  const selected=options.find(option=>option.value===value)??options[0];
+function AllIcon(){return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx=".8"/><rect x="14" y="3" width="7" height="7" rx=".8"/><rect x="3" y="14" width="7" height="7" rx=".8"/><rect x="14" y="14" width="7" height="7" rx=".8"/></svg>}
+function Choice({option,selected,onClick}:{option:StyleOption;selected:boolean;onClick:()=>void}){
+  return <button type="button" className="category-choice" aria-pressed={selected} onClick={onClick}>
+    <span className={'category-art'+(option.image?'':' category-art-all')}>{option.image?<Image src={option.image} alt="" fill sizes="64px"/>:<AllIcon/>}</span>
+    <span className="category-choice-copy"><span className="category-choice-label">{option.label}</span>{option.count!==undefined&&<span className="category-count">{option.count} {option.count===1?'item':'items'}</span>}</span>
+    <span className="category-check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+  </button>;
+}
 
-  function close() {
-    dialog.current?.close();
-    setOpen(false);
+export function CategoryPicker({label,title,values,options,onChange}:Props){
+  const id=useId(),dialog=useRef<HTMLDialogElement>(null),rail=useRef<HTMLDivElement>(null);
+  const [open,setOpen]=useState(false),[edges,setEdges]=useState({left:false,right:true});
+  const selected=options.find(o=>o.value===values[0])??options[0];
+  const summary=values.length>1?values.length+' styles selected':selected.label;
+  function close(){dialog.current?.close();setOpen(false)}
+  function choose(value:string){
+    if(value==='all'){onChange([]);return}
+    onChange(values.includes(value)?values.filter(v=>v!==value):[...values,value]);
   }
-
-  function choose(next:string) {
-    onSelect(next);
-    close();
-  }
-
+  function active(value:string){return value==='all'?values.length===0:values.includes(value)}
+  function updateEdges(){const el=rail.current;if(el)setEdges({left:el.scrollLeft>2,right:el.scrollLeft<el.scrollWidth-el.clientWidth-2})}
+  function scroll(direction:number){const el=rail.current;if(el)el.scrollBy({left:direction*Math.max(160,el.clientWidth*.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+  useEffect(()=>{
+    const el=rail.current;if(!el)return;
+    const resize=new ResizeObserver(updateEdges);resize.observe(el);
+    const m=matchMedia('(min-width:761px)');
+    const change=()=>{if(m.matches)dialog.current?.close();updateEdges()};
+    m.addEventListener('change',change);updateEdges();
+    return()=>{resize.disconnect();m.removeEventListener('change',change)};
+  },[]);
   return <>
-    <button className="category-trigger" type="button" aria-haspopup="dialog" aria-controls={id} aria-expanded={open}
-      onClick={()=>{dialog.current?.showModal();setOpen(true);}}>
-      {visual&&selected.image
-        ? <span className="category-thumb"><Image src={selected.image} alt="" fill sizes="42px"/></span>
-        : <span className="category-filter-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-            <path d="M3 6h11m4 0h3M3 12h4m4 0h10M3 18h11m4 0h3M14 3v6M7 9v6m7 0v6"/>
-          </svg></span>}
-      <span className="category-trigger-copy"><span>{label}</span><strong>{selected.label}</strong></span>
-      <Chevron/>
+    <div className="category-rail-wrap" aria-label={label}>
+      <button type="button" className="rail-step" aria-label="Scroll styles left" disabled={!edges.left} onClick={()=>scroll(-1)}><Chevron direction="left"/></button>
+      <div className="category-rail category-choices-visual" ref={rail} onScroll={updateEdges} role="group" aria-label="Select one or more styles">
+        {options.map(o=><Choice option={o} key={o.value} selected={active(o.value)} onClick={()=>choose(o.value)}/>)}
+      </div>
+      <button type="button" className="rail-step" aria-label="Scroll styles right" disabled={!edges.right} onClick={()=>scroll(1)}><Chevron direction="right"/></button>
+    </div>
+    <button className="category-trigger" type="button" aria-haspopup="dialog" aria-controls={id} aria-expanded={open} onClick={()=>{dialog.current?.showModal();setOpen(true)}}>
+      {values.length===1&&selected.image?<span className="category-thumb"><Image src={selected.image} alt="" fill sizes="42px"/></span>:<span className="category-filter-icon"><AllIcon/></span>}
+      <span className="category-trigger-copy"><span>{label}</span><strong>{summary}</strong></span><Chevron/>
     </button>
-    <dialog id={id} ref={dialog} className={'category-dialog '+(visual?'category-dialog-visual':'category-dialog-filter')} aria-labelledby={id+'-title'}
-      onClose={()=>setOpen(false)} onCancel={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)close();}}>
+    <dialog id={id} ref={dialog} className="category-dialog category-dialog-visual" aria-labelledby={id+'-title'} onClose={()=>setOpen(false)} onCancel={()=>setOpen(false)} onClick={e=>{if(e.target===e.currentTarget)close()}}>
       <div className="category-panel">
-        <div className="category-panel-head">
-          <h2 id={id+'-title'}>{title}<span>.</span></h2>
-          <button type="button" className="category-close" aria-label="Close category selector" onClick={close}>
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
-          </button>
-        </div>
-        <div className={'category-choices '+(visual?'category-choices-visual':'category-choices-filter')}>
-          {options.map(option=><button key={option.value} type="button" aria-pressed={option.value===value} className="category-choice" onClick={()=>choose(option.value)}>
-            {option.image
-              ? <span className="category-art"><Image src={option.image} alt="" fill sizes="(max-width: 360px) 37px, (max-width: 540px) 48px, 64px"/></span>
-              : visual&&<span className="category-art category-art-all" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="7" height="7" rx=".8"/><rect x="14" y="3" width="7" height="7" rx=".8"/><rect x="3" y="14" width="7" height="7" rx=".8"/><rect x="14" y="14" width="7" height="7" rx=".8"/></svg></span>}
-            <span className="category-choice-copy">
-              <span className="category-choice-label">{option.label}</span>
-              {typeof option.count==='number'&&visual&&<span className="category-count">{option.count} {option.count===1?'work':'works'}</span>}
-            </span>
-            {typeof option.count==='number'&&!visual&&<span className="category-count">{option.count}</span>}
-            <span className="category-check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
-          </button>)}
-        </div>
+        <div className="category-panel-head"><div><h2 id={id+'-title'}>{title}<span>.</span></h2><p className="category-help">Select as many styles as you like.</p></div><button type="button" className="category-close" aria-label="Close category selector" onClick={close}>×</button></div>
+        <div className="category-choices category-choices-visual">{options.map(o=><Choice option={o} key={o.value} selected={active(o.value)} onClick={()=>choose(o.value)}/>)}</div>
+        <div className="category-dialog-actions"><span aria-live="polite">{values.length?values.length+' selected':'All styles'}</span><button className="underlink filter-reset" type="button" onClick={()=>onChange([])}>Clear</button><button className="button" type="button" onClick={close}>Show results</button></div>
       </div>
     </dialog>
   </>;

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 export default function Styles(){
   return <section className="shell collection">
-    <div className="collection-head heading-row"><h1>Tattoo styles<span>.</span></h1><HeadingCopy description="Compare the linework, shading and shapes you like. You can combine them in a custom piece and discuss the possibilities with your artist." href="/booking" cta="Discuss your idea"/></div>
+    <div className="collection-head heading-row"><h1>Tattoo styles<span>.</span></h1><HeadingCopy description="Compare multiple styles through finished photos and studio videos. Explore the linework, shading and shapes you like." href="/booking" cta="Discuss your idea"/></div>
     <StyleGuide/>
   </section>
 }

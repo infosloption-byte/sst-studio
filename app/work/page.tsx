@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function WorkPage(){
   return <>
     <section className="shell collection">
-      <div className="collection-head heading-row"><h1>Our work<span>.</span></h1><HeadingCopy description="Browse finished pieces by tattoo style, explore the details and find ideas for your next design." href="/tattoo-styles" cta="Explore tattoo styles"/></div>
+      <div className="collection-head heading-row"><h1>Our work<span>.</span></h1><HeadingCopy description="Browse tattoo photography and studio videos. Select one or more styles to find ideas for your next design." href="/tattoo-styles" cta="Explore tattoo styles"/></div>
       <Gallery work={work}/>
       <div className="archive-end"><a className="underlink" href={instagram}>More on Instagram ↗</a><Link className="underlink" href="/booking">Plan your tattoo ↗</Link></div>
     </section>

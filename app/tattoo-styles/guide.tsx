@@ -1,57 +1,40 @@
 'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { styles } from '../styles-data';
-import { work } from '../work';
-import { CategoryPicker, Chevron } from '../category-picker';
+import { portfolioMedia, filterMedia, styleOptions, type MediaKind } from '../portfolio-media';
+import { CategoryPicker } from '../category-picker';
+import { MediaGrid, MediaTabs, ViewSwitch } from '../media-gallery';
 import { SectionHeading } from '../components';
 
-const styleOptions=styles.map(style=>({value:style.id,label:style.name,image:'/'+style.id+'.webp'}));
-
 export function StyleGuide(){
-  const [selected,setSelected]=useState(styles[0]);
+  const [selected,setSelected]=useState<string[]>([]);
+  const [kind,setKind]=useState<MediaKind>('all'),[list,setList]=useState(false);
   useEffect(()=>{
-    const sync=()=>setSelected(styles.find(s=>'#'+s.id===window.location.hash)??styles[0]);
-    sync();
-    window.addEventListener('hashchange',sync);
-    return ()=>window.removeEventListener('hashchange',sync);
+    const sync=()=>{const ids=window.location.hash.slice(1).split(',');setSelected(styles.filter(s=>ids.includes(s.id)).map(s=>s.id))};
+    sync();window.addEventListener('hashchange',sync);window.addEventListener('popstate',sync);
+    return()=>{window.removeEventListener('hashchange',sync);window.removeEventListener('popstate',sync)}
   },[]);
-  const selectedIndex=styles.findIndex(style=>style.id===selected.id);
-  function selectStyle(id:string) {
-    const next=styles.find(style=>style.id===id);
-    if(!next)return;
+  function select(next:string[]){
     setSelected(next);
-    if(window.location.hash!=='#'+id)window.location.hash=id;
+    window.history.replaceState(null,'',window.location.pathname+window.location.search+(next.length?'#'+next.join(','):''));
   }
-  const matches=work.filter(w=>w.category===selected.name||w.styles?.includes(selected.name));
+  const matches=filterMedia(portfolioMedia,selected,kind);
+  const chosen=styles.filter(s=>selected.includes(s.id));
+  const displayed=chosen.length?chosen:styles;
   return <>
     <div className="collection-toolbar style-toolbar">
-      <CategoryPicker label="Tattoo style" title="Choose a style" value={selected.id} options={styleOptions} visual onSelect={selectStyle}/>
-      <div className="collection-toolbar-end style-navigation">
-        <span className="style-position" aria-live="polite">{selectedIndex+1} <span>/</span> {styles.length}</span>
-        <div className="view-switch" role="group" aria-label="Browse tattoo styles">
-          <button type="button" aria-label="Previous style" disabled={selectedIndex===0} onClick={()=>selectStyle(styles[selectedIndex-1].id)}><Chevron direction="left"/></button>
-          <button type="button" aria-label="Next style" disabled={selectedIndex===styles.length-1} onClick={()=>selectStyle(styles[selectedIndex+1].id)}><Chevron direction="right"/></button>
-        </div>
-      </div>
+      <CategoryPicker label="Filter by style" title="Choose tattoo styles" values={selected} options={styleOptions(portfolioMedia,'All styles')} onChange={select}/>
+      <div className="collection-toolbar-end"><span className="portfolio-total" aria-live="polite">{matches.length} {matches.length===1?'item':'items'}</span><ViewSwitch list={list} onChange={setList}/></div>
     </div>
-    <div className="study" key={selected.id}>
-      <figure><div className="drawing"><Image src={'/'+selected.id+'.webp'} alt={selected.art} fill sizes="(max-width:760px) 94vw, 46vw" /></div>
-        <figcaption>Style illustration · {selected.art}</figcaption>
-      </figure>
-      <div className="study-copy" aria-live="polite">
-        <p className="eyebrow">{selected.signature}</p>
-        <h2>{selected.name}<span>.</span></h2>
-        <p>{selected.description}</p>
-        <blockquote>{selected.prompt}</blockquote>
-        <Link className="button" href={'/booking?style='+selected.id}>Discuss this style ↗</Link>
-      </div>
-    </div>
-    <SectionHeading title={<>{matches.length ? "On skin" : "Explore further"}<span>.</span></>} description={matches.length?"See finished pieces that use this style. Each tattoo has its own composition and character.":"Explore other finished tattoo projects while you develop your idea."} href="/work" cta="View all work"/>
-    {matches.length ? <div className="examples">{matches.map(item=><Link key={item.id} href={'/work/'+item.id}>
-      <div><Image src={item.src} alt={item.alt} fill sizes="(max-width:650px) 94vw, 45vw"/></div>
-      <strong>{item.title} ↗</strong>
-    </Link>)}</div> : <div className="style-empty"><p>A finished example of {selected.name.toLowerCase()} is not featured in our gallery yet. Ask the studio about artists and design references for this style.</p><Link className="underlink" href={'/booking?style='+selected.id}>Discuss your idea ↗</Link></div>}
+    <div className="media-toolbar"><MediaTabs kind={kind} onChange={setKind}/>{selected.length>0&&<button type="button" className="underlink filter-reset clear-styles" onClick={()=>select([])}>Clear {selected.length===1?'style':selected.length+' styles'} ×</button>}</div>
+    {chosen.length>0&&<div className="style-compare" aria-label="Selected style details">{chosen.map(s=><article key={s.id} className="style-compare-card"><div className="style-compare-image"><Image src={'/'+s.id+'.webp'} alt={s.art+' illustration'} fill sizes="180px"/></div><div className="study-copy"><p className="eyebrow">{s.signature}</p><h2>{s.name}<span>.</span></h2><p>{s.description}</p><Link className="underlink" href={'/booking?style='+s.id}>Discuss this style ↗</Link></div></article>)}</div>}
+    <SectionHeading title={<>{matches.length?'On skin':'Explore further'}<span>.</span></>} description="Browse finished tattoo photography and official studio videos. Select several styles to compare different techniques together." href="/work" cta="View all work"/>
+    {matches.length?<MediaGrid items={matches} list={list}/>:<div className="style-empty"><p>No {kind==='all'?'photos or videos':kind==='photo'?'photos':'videos'} are featured for this selection yet. Try another style or ask us about your design.</p><button type="button" className="underlink filter-reset" onClick={()=>{select([]);setKind('all')}}>Show all styles ↗</button></div>}
+    {!chosen.length&&<section className="style-directory"><SectionHeading title={<>The style guide<span>.</span></>} description="Explore fourteen illustrated approaches. Choose a style to reveal its details and matching media." href="/booking" cta="Discuss your idea"/>
+      <div className="style-directory-grid">{displayed.map(s=><button key={s.id} type="button" onClick={()=>{select([s.id]);document.querySelector('.style-toolbar')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}}><div className="style-directory-art"><Image src={'/'+s.id+'.webp'} alt={s.art+' illustration'} fill sizes="(max-width:760px) 45vw, 20vw"/></div><strong>{s.name}</strong><span>{s.signature}</span></button>)}</div>
+    </section>}
   </>;
 }

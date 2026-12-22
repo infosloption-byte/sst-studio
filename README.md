@@ -30,3 +30,6 @@ To enable the full paginated review list and current rating, the business owner 
 Redeploy after configuring the variables. The site retrieves reviews on demand (20 per page, 3 on the homepage), includes their author, rating, date, text and owner reply where available, and follows Google's returned page token. No reviews are permanently cached or scraped. If the authorization is missing or fails, the dated public snapshot and source links remain visible. The public Places API alone returns at most five reviews and is not sufficient for this complete list.
 
 Reference: https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list
+
+## Mixed galleries
+Both Work and Tattoo Styles use an illustrated multi-select rail on desktop/tablet and a compact multi-select dialog on mobile. Selected styles use OR matching (an item matching any selected style appears once). Photo and video filters are independent. Seven curated clips use the official Southern Star Tattoo YouTube channel rather than downloaded/rehosted video; play in a privacy-enhanced iframe on demand, with an original-source link. Clip tags describe the visible tattoo thumbnails. Add or update clips in `app/portfolio-media.ts`. Images still use the existing project pages.
