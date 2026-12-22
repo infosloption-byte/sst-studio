@@ -1,20 +1,86 @@
 export const styles = [
   {
-    id:'fine-line', name:'Fine line', art:'Swallow in flight',
-    signature:'Thin outlines and open space',
-    description:'A single curve can suggest the sweep of a feather or the edge of a shell. Fine line work leaves skin visible between the marks, keeping even a detailed drawing light.',
-    prompt:'Which details would you keep if the design were reduced to a few lines?',
-  },
-  {
     id:'black-grey', name:'Black & grey', art:'Shaded leopard portrait',
     signature:'Depth through light and shadow',
-    description:'Dark shapes give the subject weight. Softer grey tones bring out the texture of fur, feathers or fins, while areas of bare skin catch the light.',
+    description:'Black ink and grey washes create depth, texture and contrast. This approach suits portraits, wildlife, flowers and other subjects where subtle shading matters.',
     prompt:'Do you prefer soft shading or a stronger contrast between highlights and deep blacks?',
   },
   {
-    id:'botanical', name:'Botanical', art:'Hibiscus in bloom',
-    signature:'Flowers, foliage and natural curves',
-    description:'A botanical piece starts with a plant. A stem can follow the curve of an arm, while a single bloom can frame a name. Both fine outlines and rich shading work here.',
-    prompt:'Is there a particular flower, leaf or memory you want the design to capture?',
-  }
+    id:'blackwork', name:'Blackwork', art:'Bold black moth',
+    signature:'Solid ink and negative space',
+    description:'Blackwork uses strong areas of black and carefully placed open skin. It can be graphic and abstract, decorative, or built around a dramatic silhouette.',
+    prompt:'Would you like a bold silhouette or intricate negative-space details?',
+  },
+  {
+    id:'fine-line', name:'Fine line', art:'Swallow in flight',
+    signature:'Thin outlines and open space',
+    description:'Fine line work uses delicate outlines to describe shapes, tiny details and movement. Flowers, small animals and personal symbols lend themselves to this approach.',
+    prompt:'Which details would you keep if the design were reduced to a few lines?',
+  },
+  {
+    id:'geometric', name:'Geometric', art:'Interlocking sacred geometry',
+    signature:'Symmetry, repetition and precision',
+    description:'Circles, triangles, grids and other repeated forms create a sense of balance. Geometric elements can also be layered with natural subjects for a more expressive piece.',
+    prompt:'Are you drawn to symmetrical patterns or more abstract compositions?',
+  },
+  {
+    id:'japanese', name:'Japanese', art:'Koi and waves',
+    signature:'Flowing compositions and symbolic motifs',
+    description:'Japanese-inspired tattooing often uses koi, dragons, flowers, waves and clouds. The composition follows the body, creating movement across a sleeve, back or smaller placement.',
+    prompt:'Is there a motif or story you would like to explore with your artist?',
+  },
+  {
+    id:'traditional', name:'Traditional', art:'Classic red rose',
+    signature:'Clear outlines and bold colour',
+    description:'Traditional tattooing favours strong outlines, compact shapes and a carefully chosen palette. Roses, daggers and animals are familiar motifs with a distinctive graphic character.',
+    prompt:'Choose a classic motif and tell us what it means to you.',
+  },
+  {
+    id:'old-school', name:'Old School', art:'Vintage anchor and rose',
+    signature:'Classic Americana and sailor flash',
+    description:'Old School overlaps with traditional tattooing and draws especially on vintage sailor and American tattoo flash. Anchors, swallows and hearts use bold outlines, simple shading and strong colour.',
+    prompt:'Which vintage flash motif would you like to make your own?',
+  },
+  {
+    id:'realism', name:'Realism', art:'Detailed tiger portrait',
+    signature:'Lifelike forms and texture',
+    description:'Realism focuses on proportions, texture, highlights and shadow to produce a lifelike subject. A clear reference is especially useful when planning portraits and wildlife.',
+    prompt:'Do you have a photograph or particular subject in mind?',
+  },
+  {
+    id:'minimalist', name:'Minimalist', art:'Crescent moon and star',
+    signature:'Simple shapes with personal meaning',
+    description:'Minimalist designs reduce an idea to its most important elements. A small symbol, short line or quiet silhouette can make a strong personal statement.',
+    prompt:'What is the simplest shape that captures your idea?',
+  },
+  {
+    id:'dotwork', name:'Dotwork', art:'Stippled moon',
+    signature:'Texture through individual dots',
+    description:'Dotwork builds tonal changes and patterns using dots. It can create soft gradients, precise ornaments and intricate textures within larger designs.',
+    prompt:'Would you prefer a light dotted texture or dense, detailed shading?',
+  },
+  {
+    id:'tribal', name:'Tribal', art:'Flowing black motif',
+    signature:'Strong curves and repeating forms',
+    description:'Tribal styles encompass many distinct cultural tattoo traditions as well as contemporary abstract designs. The artist can discuss the origin of motifs and how a respectful custom composition might fit the body.',
+    prompt:'Tell us which cultural tradition or visual forms you want to explore.',
+  },
+  {
+    id:'watercolour', name:'Watercolour', art:'Colour-wash hummingbird',
+    signature:'Fluid colour and expressive edges',
+    description:'Watercolour-inspired designs use soft blends, expressive splashes and transparent-looking colour. They can be combined with defined linework to give a subject structure.',
+    prompt:'Do you have a favourite set of colours or a painterly reference?',
+  },
+  {
+    id:'lettering', name:'Lettering', art:'Calligraphic letter S',
+    signature:'Words, script and typography',
+    description:'Lettering gives personal words, names, dates and phrases a visual identity. The script, scale, spacing and placement are chosen to keep the design legible.',
+    prompt:'Bring the exact spelling and any script references you would like to use.',
+  },
+  {
+    id:'ornamental', name:'Ornamental', art:'Decorative lotus ornament',
+    signature:'Balanced details and decorative rhythms',
+    description:'Ornamental designs bring together filigree, mandalas, jewellery-like forms and flowing decorative details. Placement helps the composition follow the natural lines of the body.',
+    prompt:'Which placement and decorative details appeal to you?',
+  },
 ];

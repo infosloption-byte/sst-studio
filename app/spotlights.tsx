@@ -8,10 +8,42 @@ export function Flash(){
     <div className="section-head"><h2>Tattoo styles<span>.</span></h2><Link className="underlink" href="/tattoo-styles">Compare styles ↗</Link></div>
     <div className="flash-row">{styles.map(s=>
       <Link href={'/tattoo-styles#'+s.id} key={s.id}>
-        <div className="drawing"><Image src={'/'+s.id+'.webp'} alt={s.art+' illustration'} fill sizes="(max-width:650px) 75vw, 32vw"/></div>
+        <div className="drawing"><Image src={'/'+s.id+'.webp'} alt={s.art+' illustration'} fill sizes="(max-width:480px) 45vw, (max-width:900px) 24vw, 14vw"/></div>
         <div className="flash-label"><h3>{s.name}</h3><span aria-hidden="true">↗</span></div>
       </Link>
     )}</div>
+  </section>
+}
+
+export function AboutStudio(){
+  return <section className="shell feature-block studio-intro">
+    <div className="studio-portrait">
+      <Image src="/work/studio-interior.webp" alt="Southern Star Tattoo studio interior in Hikkaduwa" fill sizes="(max-width:760px) 94vw, 46vw"/>
+      <a className="studio-image-credit" href="https://www.tripadvisor.com/Attraction_Review-g304134-d27430170-Reviews-Southern_Star_Tattoo-Hikkaduwa_Galle_District_Southern_Province.html">Studio photo · Tripadvisor ↗</a>
+    </div>
+    <div className="studio-intro-copy">
+      <p className="eyebrow">Southern Star Tattoo · Sri Lanka</p>
+      <h2>Art with<br/>a purpose<span>.</span></h2>
+      <p className="intro">Established in 2010, Southern Star Tattoo brings together artists, ideas and individuality. From your first small tattoo to a larger custom piece, we help you explore a design that feels personal to you.</p>
+      <div className="studio-facts">
+        <div><strong>2010</strong><span>Established</span></div>
+        <div><strong>02</strong><span>Studio locations</span></div>
+        <div><strong>14</strong><span>Styles to explore</span></div>
+      </div>
+      <Link className="button" href="/studio">Meet Southern Star ↗</Link>
+    </div>
+  </section>
+}
+
+export function SessionProcess(){
+  return <section className="shell feature-block session-process">
+    <div className="section-head"><div><p className="eyebrow">From consultation to aftercare</p><h2>Your tattoo<br/>journey<span>.</span></h2></div><Link className="underlink" href="/booking">Start a consultation ↗</Link></div>
+    <div className="process-grid">
+      <article><h3>Share your idea.</h3><p>Send us your inspiration, placement, approximate size and preferred studio. Our team can discuss availability and a quote.</p><Link className="underlink" href="/booking">Book a consultation ↗</Link></article>
+      <article><h3>Make it yours.</h3><p>Discuss the composition, size, linework and shading with your artist. Review the design and placement before your session.</p><Link className="underlink" href="/tattoo-styles">Explore tattoo styles ↗</Link></article>
+      <article><h3>Care for your art.</h3><p>Follow the aftercare guidance from your artist as your tattoo heals. Contact the studio if you have questions about caring for your new ink.</p><Link className="underlink" href="/aftercare">Read aftercare ↗</Link></article>
+    </div>
+    <div className="piercing-note"><div><h3>Interested in piercing?</h3><p>Get in touch about your preferred placement, jewellery options and appointment availability.</p></div><Link className="button" href="/piercing">Explore piercing ↗</Link></div>
   </section>
 }
 

@@ -3,6 +3,7 @@ export type Work = {
   title: string;
   alt: string;
   category: string;
+  styles?: string[];
   src: string;
   source: { name: string; href: string };
 };
@@ -31,6 +32,7 @@ export const work: Work[] = [
     title: 'Lion & eagle',
     alt: 'Black-and-grey lion and eagle tattoo with realistic shading',
     category: 'Black & grey',
+    styles: ['Realism'],
     src: '/work/lion-and-eagle.jpg',
     source: tripadvisor,
   },
@@ -38,7 +40,8 @@ export const work: Work[] = [
     id: 'lotus',
     title: 'Lotus & lettering',
     alt: 'Shaded lotus tattoo with small decorative lettering',
-    category: 'Botanical',
+    category: 'Lettering',
+    styles: ['Fine line', 'Ornamental'],
     src: '/work/lotus.webp',
     source: tripadvisor,
   },
@@ -55,9 +58,16 @@ export const work: Work[] = [
     title: 'Sea turtle',
     alt: 'Small sea turtle tattoo on the inner forearm',
     category: 'Fine line',
+    styles: ['Minimalist'],
     src: '/work/sea-turtle.webp',
     source: wanderlog,
   },
+  {"id": "lotus-dots", "title": "Lotus & dotwork", "alt": "Shaded lotus with dotted halo and flowing linework", "category": "Dotwork", "styles": ["Fine line", "Ornamental"], "src": "/work/lotus-dots.webp", "source": tripadvisor },
+  {"id": "ornamental-lotus", "title": "Ornamental lotus", "alt": "Symmetrical lotus and decorative flourishes on the upper back", "category": "Ornamental", "styles": ["Black & grey", "Fine line"], "src": "/work/ornamental-lotus.webp", "source": tripadvisor },
+  {"id": "kingfisher", "title": "Bird in flight", "alt": "Detailed bird in flight with geometric lines on an upper arm", "category": "Geometric", "styles": ["Fine line", "Black & grey"], "src": "/work/kingfisher.webp", "source": tripadvisor },
+  {"id": "om-symbol", "title": "Om symbol", "alt": "Small black Om symbol at the back of the neck", "category": "Minimalist", "styles": ["Lettering"], "src": "/work/om-symbol.webp", "source": tripadvisor },
+  {"id": "ornate-mask", "title": "Ornate mask", "alt": "Detailed black and grey decorative mask on an upper arm", "category": "Ornamental", "styles": ["Black & grey"], "src": "/work/ornate-mask.webp", "source": tripadvisor },
+  {"id": "script-and-silhouette", "title": "Script & silhouette", "alt": "Script lettering and a seated silhouette on an arm", "category": "Lettering", "styles": ["Black & grey"], "src": "/work/script-and-silhouette.webp", "source": tripadvisor },
 ];
 
 export const hero = {

@@ -3,7 +3,7 @@ import { StyleGuide } from './guide';
 
 export const metadata: Metadata = {
   title: 'Tattoo Styles',
-  description: 'Compare fine line, black and grey, and botanical tattoo styles with illustrations and finished work from Southern Star Tattoo.'
+  description: 'Explore 14 tattoo styles including blackwork, fine line, Japanese, Old School and realism with illustrated references and finished work from Southern Star Tattoo.'
 };
 export default function Styles(){
   return <section className="shell collection">

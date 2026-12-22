@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { Work } from './work';
 import { instagram } from './studio';
+import { styles } from './styles-data';
 
 export function Gallery({ work }: { work: Work[] }) {
   const [category, setCategory] = useState('All work');
@@ -12,8 +13,8 @@ export function Gallery({ work }: { work: Work[] }) {
   const [list,setList]=useState(false);
   const touch=useRef(0);
   const dialog = useRef<HTMLDialogElement>(null);
-  const categories = ['All work', ...new Set(work.map(item => item.category))];
-  const filtered = work.filter(item => category === 'All work' || item.category === category);
+  const categories = ['All work', ...styles.filter(s=>work.some(w=>w.category===s.name||w.styles?.includes(s.name))).map(s=>s.name)];
+  const filtered = work.filter(item => category === 'All work' || item.category === category || item.styles?.includes(category));
   const index = filtered.findIndex(item => item.id === active?.id);
 
   function move(direction: number) {

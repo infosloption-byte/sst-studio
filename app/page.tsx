@@ -1,4 +1,4 @@
-import { Flash, VisitGuide } from './spotlights';
+import { Flash, VisitGuide, AboutStudio, SessionProcess } from './spotlights';
 import Image from 'next/image';
 import Link from 'next/link';
 import { work } from './work';
@@ -12,7 +12,7 @@ export default function Home() {
     <section className="shell picks" id="selected">
       <div className="section-head"><h2>Selected work<span>.</span></h2><Link href="/work" className="underlink">Full portfolio ↗</Link></div>
       <div className="prints">
-        {[work[1],work[2],work[4],work[3]].map(item=>
+        {[work[1],work[2],work[7],work[4],work[3],work[6],work[9],work[0]].map(item=>
           <Link key={item.id} href={'/work/'+item.id}>
             <Image src={item.src} alt={item.alt} fill sizes="(max-width: 760px) 50vw, 25vw"/>
             <div><small className="eyebrow">{item.category}</small><strong>{item.title}</strong><span aria-hidden="true">↗</span></div>
@@ -30,8 +30,10 @@ export default function Home() {
         <Link href="/aftercare">Aftercare <span>↗</span></Link>
       </div>
     </div></section>
+    <AboutStudio/>
     <Flash/>
     <Stories items={work}/>
+    <SessionProcess/>
     <VisitGuide/>
   </div>
 }

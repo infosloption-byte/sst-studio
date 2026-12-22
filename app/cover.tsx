@@ -7,7 +7,7 @@ import { hero, work } from './work';
 
 const slides = [
   { image: hero, label: 'Tattoo & piercing studio · Sri Lanka', lines: ['Southern','Star Tattoo'], href:'/booking', action:'Book a session' },
-  { image: work[2], label: 'Botanical · Lotus & lettering', lines: ['Petals','in ink'], href:'/work/lotus', action:'View the lotus' },
+  { image: work[2], label: 'Lettering · Lotus & lettering', lines: ['Petals','in ink'], href:'/work/lotus', action:'View the lotus' },
   { image: work[1], label: 'Black & grey · Lion & eagle', lines: ['Wild','in detail'], href:'/work/lion-and-eagle', action:'View the piece' },
   { image: work[3], label: 'Black & grey · Swordfish', lines: ['Ocean','lines'], href:'/work/swordfish', action:'View the swordfish' },
 ];
