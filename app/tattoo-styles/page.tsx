@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { StyleGuide } from './guide';
+import { HeadingCopy } from '../components';
 
 export const metadata: Metadata = {
   title: 'Tattoo Styles',
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
 };
 export default function Styles(){
   return <section className="shell collection">
-    <div className="collection-head"><h1>Tattoo styles<span>.</span></h1><p>Compare the linework, shading and shapes you like. You can combine them in a custom piece.</p></div>
+    <div className="collection-head heading-row"><h1>Tattoo styles<span>.</span></h1><HeadingCopy description="Compare the linework, shading and shapes you like. You can combine them in a custom piece and discuss the possibilities with your artist." href="/booking" cta="Discuss your idea"/></div>
     <StyleGuide/>
   </section>
 }

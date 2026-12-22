@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { work } from './work';
 import { Stories } from './stories';
 import { Cover } from './cover';
+import { SectionHeading } from './components';
 
 export default function Home() {
   return <div className="front">
     <Cover/>
 
     <section className="shell picks" id="selected">
-      <div className="section-head"><h2>Selected work<span>.</span></h2><Link href="/work" className="underlink">Full portfolio ↗</Link></div>
+      <SectionHeading title={<>Selected work<span>.</span></>} description="Explore detail, contrast and composition through a selection of finished tattoos. Find inspiration for your own piece." href="/work" cta="Explore the full portfolio"/>
       <div className="prints">
         {[work[1],work[2],work[7],work[4],work[3],work[6],work[9],work[0]].map(item=>
           <Link key={item.id} href={'/work/'+item.id}>
@@ -23,7 +24,7 @@ export default function Home() {
 
     <section className="paper"><div className="shell spread">
       <div><p className="eyebrow">Southern Star Tattoo</p><h2>Plan your <br/>visit<span>.</span></h2></div>
-      <div className="directory">
+      <div className="directory"><p className="directory-intro">Planning a session in Sri Lanka? Explore your options and find the right studio for your next tattoo or piercing.</p>
         <Link href="/tattoo-styles">Custom tattoos <span>↗</span></Link>
         <Link href="/piercing">Piercing <span>↗</span></Link>
         <Link href="/studio">Our studios <span>↗</span></Link>

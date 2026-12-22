@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import {hero, type Work} from './work';
+import { SectionHeading } from './components';
+import { instagram } from './studio';
 export function Stories({items:projects}:{items:Work[]}){
  const items=[
    ...projects.map(w=>({...w,href:'/work/'+w.id,action:'View project',copy:''})),
@@ -28,9 +30,9 @@ export function Stories({items:projects}:{items:Work[]}){
  function move(delta:number){setIndex(i=>(i+delta+items.length)%items.length);setProgress(0);setMessage('')}
  async function share(){const url=window.location.origin+item.href;try{if(navigator.share){await navigator.share({title:item.title,url})}else{await navigator.clipboard.writeText(url);setMessage('Link copied')}}catch{setMessage('Unable to share. Open the project to copy its link.')}}
  return <section className="shell reels" aria-label="Studio stories">
-   <div className="reel-head"><h2>Stories<span>.</span></h2>
+   <SectionHeading title={<>Stories<span>.</span></>} description="Get a closer look at individual pieces, studio moments and ideas for your next tattoo." href={instagram} cta="Follow us on Instagram">
      <div className="switches"><button aria-label="Scroll stories left" onClick={()=>scroll(-1)}>←</button><button aria-label="Scroll stories right" onClick={()=>scroll(1)}>→</button></div>
-   </div>
+   </SectionHeading>
    <div className="rail" ref={rail}>{items.map((w,i)=>
      <button key={w.id} className={'tile '+w.id} onClick={()=>{setIndex(i);setProgress(0);setPaused(false);setMessage('');dialog.current?.showModal();setOpen(true)}}>
        {w.src&&<Image src={w.src} alt="" fill sizes="(max-width:760px) 42vw, 18vw"/>}

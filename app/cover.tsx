@@ -6,10 +6,10 @@ import { useEffect, useRef, useState } from 'react';
 import { hero, work } from './work';
 
 const slides = [
-  { image: hero, label: 'Tattoo & piercing studio · Sri Lanka', lines: ['Southern','Star Tattoo'], href:'/booking', action:'Book a session' },
-  { image: work[2], label: 'Lettering · Lotus & lettering', lines: ['Petals','in ink'], href:'/work/lotus', action:'View the lotus' },
-  { image: work[1], label: 'Black & grey · Lion & eagle', lines: ['Wild','in detail'], href:'/work/lion-and-eagle', action:'View the piece' },
-  { image: work[3], label: 'Black & grey · Swordfish', lines: ['Ocean','lines'], href:'/work/swordfish', action:'View the swordfish' },
+  { image: hero, label: 'Tattoo & piercing studio · Sri Lanka', lines: ['Southern','Star Tattoo'], description:'Your ideas, our craft. Explore custom tattoo art and professional piercing at our studios in Hikkaduwa and Kadawatha.', href:'/booking', action:'Book a session' },
+  { image: work[2], label: 'Lettering · Lotus & lettering', lines: ['Petals','in ink'], description:'A shaded lotus composition with delicate decorative lettering. Explore how natural forms and personal symbols come together.', href:'/work/lotus', action:'View the lotus' },
+  { image: work[1], label: 'Black & grey · Lion & eagle', lines: ['Wild','in detail'], description:'Layered black and grey shading captures depth, texture and the character of two powerful wildlife subjects.', href:'/work/lion-and-eagle', action:'View the piece' },
+  { image: work[3], label: 'Black & grey · Swordfish', lines: ['Ocean','lines'], description:'Dynamic fins and detailed linework give this swordfish design its movement. Discover the finished piece.', href:'/work/swordfish', action:'View the swordfish' },
 ];
 
 export function Cover(){
@@ -44,10 +44,10 @@ export function Cover(){
       <div key={index} className="slide-title"><p className="eyebrow">{slide.label}</p>
         <h1>{slide.lines[0]}<br/>{slide.lines[1]}<span>.</span></h1>
       </div>
-      <div className="actions" onFocus={()=>setPlaying(false)}>
+      <div className="cover-description"><p>{slide.description}</p><div className="actions" onFocus={()=>setPlaying(false)}>
         <Link className="button" href={slide.href}>{slide.action} ↗</Link>
         <a className="underlink" href="#selected">Explore the work ↓</a>
-      </div>
+      </div></div>
     </div>
     <div className="shell deck">
       <div className="steps">{slides.map((s,i)=><button key={s.label} aria-current={i===index} aria-label={'Show '+s.label} onClick={()=>go(i)}><i/></button>)}</div>

@@ -22,10 +22,11 @@ export function Gallery({ work }: { work: Work[] }) {
       label:style.name,
       image:'/'+style.id+'.webp',
       count:work.filter(item=>matchesCategory(item,style.name)).length
-    })).filter(option=>option.count>0)
+    }))
   ];
   const filtered = work.filter(item => matchesCategory(item,category));
   const index = filtered.findIndex(item => item.id === active?.id);
+  const selectedStyle=styles.find(style=>style.name===category);
 
   function move(direction: number) {
     setActive(filtered[(index + direction + filtered.length) % filtered.length]);
@@ -45,14 +46,19 @@ export function Gallery({ work }: { work: Work[] }) {
           </div>
         </div>
       </div>
-      <div className={list?'archive rows':'archive mosaic'}>
+      {filtered.length===0&&selectedStyle ? <div className="portfolio-empty">
+        <div className="portfolio-empty-art"><Image src={'/'+selectedStyle.id+'.webp'} alt={selectedStyle.art+' style illustration'} fill sizes="(max-width: 600px) 120px, 200px"/></div>
+        <div><h2>{selectedStyle.name}<span>.</span></h2><p>No finished projects in this style are featured in our portfolio yet. Explore the style guide or tell us about the design you have in mind.</p>
+          <div className="actions"><Link className="button" href={'/booking?style='+selectedStyle.id}>Discuss this style ↗</Link><Link className="underlink" href={'/tattoo-styles#'+selectedStyle.id}>Explore style ↗</Link><button className="underlink filter-reset" type="button" onClick={()=>setCategory('All work')}>All work ↗</button></div>
+        </div>
+      </div> : <div className={list?'archive rows':'archive mosaic'}>
         {filtered.map(item => (
           <button className={"work-card "+item.id} key={item.id} type="button" onClick={() => { setActive(item); dialog.current?.showModal(); }}>
             <span className="work-image"><Image src={item.src} alt={item.alt} fill sizes={list?"120px":"(max-width: 640px) 94vw, 50vw"} /></span>
             <span className="work-caption"><span><strong>{item.title}</strong><small>{item.category}</small></span><span className="work-arrow" aria-hidden="true">↗</span></span>
           </button>
         ))}
-      </div>
+      </div>}
       <dialog ref={dialog} className="lightbox" aria-label="Portfolio image" onClose={() => setActive(undefined)}
         onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
         onKeyDown={event => {

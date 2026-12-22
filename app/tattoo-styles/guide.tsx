@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { styles } from '../styles-data';
 import { work } from '../work';
 import { CategoryPicker, Chevron } from '../category-picker';
+import { SectionHeading } from '../components';
 
 const styleOptions=styles.map(style=>({value:style.id,label:style.name,image:'/'+style.id+'.webp'}));
 
@@ -47,7 +48,7 @@ export function StyleGuide(){
         <Link className="button" href={'/booking?style='+selected.id}>Discuss this style ↗</Link>
       </div>
     </div>
-    <div className="section-head"><h2>{matches.length ? "On skin" : "Explore further"}<span>.</span></h2><Link href="/work" className="underlink">All work ↗</Link></div>
+    <SectionHeading title={<>{matches.length ? "On skin" : "Explore further"}<span>.</span></>} description={matches.length?"See finished pieces that use this style. Each tattoo has its own composition and character.":"Explore other finished tattoo projects while you develop your idea."} href="/work" cta="View all work"/>
     {matches.length ? <div className="examples">{matches.map(item=><Link key={item.id} href={'/work/'+item.id}>
       <div><Image src={item.src} alt={item.alt} fill sizes="(max-width:650px) 94vw, 45vw"/></div>
       <strong>{item.title} ↗</strong>
