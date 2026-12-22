@@ -1,3 +1,4 @@
+import { Flash, VisitGuide } from './spotlights';
 import Image from 'next/image';
 import Link from 'next/link';
 import { work } from './work';
@@ -29,6 +30,8 @@ export default function Home() {
         <Link href="/aftercare">Aftercare <span>↗</span></Link>
       </div>
     </div></section>
+    <Flash/>
     <Stories items={work}/>
+    <VisitGuide/>
   </div>
 }

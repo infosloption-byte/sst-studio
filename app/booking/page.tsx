@@ -1,5 +1,6 @@
+import {styles} from '../styles-data';
 import type {Metadata} from 'next';
 import {PageHeading,Locations} from '../components';
 import {BookingForm} from './form';
 export const metadata:Metadata={title:'Contact & Booking'};
-export default function Booking(){return <><PageHeading label="Consultations & appointments" title="Make your mark" description="Share your idea, choose your studio and continue your consultation through WhatsApp. Appointments are confirmed directly by the studio."/><section className="shell booking-grid"><BookingForm/><div className="booking-locations"><Locations/></div></section></>}
+export default async function Booking({searchParams}:{searchParams:Promise<{style?:string}>}){const {style}=await searchParams;const initial=styles.find(s=>s.id===style)?.name;return <><PageHeading label="Consultations & appointments" title="Make your mark" description="Share your idea, choose your studio and continue your consultation through WhatsApp. Appointments are confirmed directly by the studio."/><section className="shell booking-grid"><BookingForm key={initial} initial={initial}/><div className="booking-locations"><Locations/></div></section></>}
