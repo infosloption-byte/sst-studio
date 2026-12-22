@@ -1,4 +1,10 @@
 export const instagram = 'https://www.instagram.com/southernstartattoo_/';
+export const socialLinks = [
+  { name: 'Instagram', handle: '@southernstartattoo_', href: instagram, description: 'Finished pieces, fresh ink and studio moments.', action: 'Follow on Instagram' },
+  { name: 'TikTok', handle: '@southernstartattoostudio', href: 'https://www.tiktok.com/@southernstartattoostudio', description: 'Explore tattoo art in motion and short-form studio content.', action: 'Watch on TikTok' },
+  { name: 'YouTube', handle: '@southernstartattoo4648', href: 'https://www.youtube.com/@southernstartattoo4648', description: 'Discover our tattoo videos and studio channel.', action: 'Watch on YouTube' },
+  { name: 'Facebook', handle: 'Southern Star Tattoo Hikkaduwa', href: 'https://www.facebook.com/SouthernStarTattooHikkaduwa', description: 'Stay in touch with our Hikkaduwa studio and its community.', action: 'Connect on Facebook' },
+] as const;
 export const threads = 'https://www.threads.com/@southernstartattoo_';
 export const email = 'info.southernstartattoo@gmail.com';
 

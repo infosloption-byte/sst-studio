@@ -5,6 +5,8 @@ import { work } from './work';
 import { Stories } from './stories';
 import { Cover } from './cover';
 import { SectionHeading } from './components';
+import { SocialSection } from './social';
+import { HomeReviews } from './review-components';
 
 export default function Home() {
   return <div className="front">
@@ -35,6 +37,8 @@ export default function Home() {
     <Flash/>
     <Stories items={work}/>
     <SessionProcess/>
+    <HomeReviews/>
+    <SocialSection/>
     <VisitGuide/>
   </div>
 }

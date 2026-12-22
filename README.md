@@ -16,3 +16,17 @@ The hero image is an original generated illustration. Barlow Condensed is distri
 The 14-style catalogue lives in `app/styles-data.ts`; each style illustration is served locally from `public/<style-id>.webp`. Black & grey, Fine line and Old School use generated illustrations. The remaining style-reference illustrations were supplied via the Soulmarks tattoo-types assets (https://soulmarks-tattoos.vercel.app/assets/tattoo-types/). These examples describe styles and are not presented as finished studio tattoos.
 
 The six additional finished-work photographs and the studio interior photograph were sourced from the public Southern Star Tattoo Hikkaduwa Tripadvisor listing (https://www.tripadvisor.com/Attraction_Review-g304134-d27430170-Reviews-Southern_Star_Tattoo-Hikkaduwa_Galle_District_Southern_Province.html). Their source links are shown in project details and the studio panel. Confirm client/media usage clearance when replacing or publishing official studio photography.
+
+## Google reviews
+
+The Hikkaduwa rating shown by default (5.0/5, 266 reviews) was checked on 22 December 2026 against the matching Google Maps listing, place ID `ChIJdzwlmsZ34ToRMQFbQ9uiTRE`. The site labels the snapshot date and links directly to the current listing. Review highlights are individually attributed **summaries**, not verbatim quotes or an all-review export; their public index sources are linked on each card.
+
+To enable the full paginated review list and current rating, the business owner must authorize an approved Google Business Profile API project for the verified Hikkaduwa location. Set these **server-side** production environment variables in Vercel (never commit secrets or use NEXT_PUBLIC_ prefixes):
+
+- `GOOGLE_BUSINESS_ACCOUNT_ID`: numeric Business Profile account ID.
+- `GOOGLE_BUSINESS_LOCATION_ID`: numeric verified Hikkaduwa Business Profile location ID (not the Maps place ID).
+- `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REFRESH_TOKEN`: OAuth client credentials and a refresh token authorized for `https://www.googleapis.com/auth/business.manage`.
+
+Redeploy after configuring the variables. The site retrieves reviews on demand (20 per page, 3 on the homepage), includes their author, rating, date, text and owner reply where available, and follows Google's returned page token. No reviews are permanently cached or scraped. If the authorization is missing or fails, the dated public snapshot and source links remain visible. The public Places API alone returns at most five reviews and is not sufficient for this complete list.
+
+Reference: https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list

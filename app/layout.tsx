@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Navigation } from './navigation';
-import { instagram, threads, email, studios, whatsapp } from './studio';
+import { socialLinks, threads, email, studios, whatsapp } from './studio';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -26,8 +26,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <div className="footer-grid">
         <Link href="/" aria-label="Southern Star Tattoo home"><Image src="/logo.webp" width={124} height={130} alt="Southern Star Tattoo" /></Link>
         <div><p className="eyebrow">Explore</p><Link href="/work">Our work</Link><Link href="/tattoo-styles">Tattoo styles</Link><Link href="/piercing">Piercing</Link><Link href="/studio">The studio</Link></div>
-        <div><p className="eyebrow">Information</p><Link href="/artists">Artists</Link><Link href="/aftercare">Aftercare</Link><Link href="/journal">Journal</Link><Link href="/booking">Contact & booking</Link></div>
-        <div><p className="eyebrow">Connect</p><a href={instagram}>Instagram<span className="outbound" aria-hidden="true"/></a><a href={threads}>Threads<span className="outbound" aria-hidden="true"/></a><a href={'mailto:'+email}>Email<span className="outbound" aria-hidden="true"/></a></div>
+        <div><p className="eyebrow">Information</p><Link href="/artists">Artists</Link><Link href="/aftercare">Aftercare</Link><Link href="/journal">Journal</Link><Link href="/reviews">Reviews</Link><Link href="/booking">Contact & booking</Link></div>
+        <div><p className="eyebrow">Connect</p>{socialLinks.map(s=><a key={s.name} href={s.href}>{s.name}<span className="outbound" aria-hidden="true"/></a>)}<a href={threads}>Threads<span className="outbound" aria-hidden="true"/></a><a href={'mailto:'+email}>Email<span className="outbound" aria-hidden="true"/></a></div>
         {studios.map(s=><div className="footer-studio" key={s.name}>
           <Link href={'/studio#'+s.name.toLowerCase()}>{s.name}</Link>
           <address>{s.address[0]}<br/>{s.address.slice(1).join(', ')}</address>
