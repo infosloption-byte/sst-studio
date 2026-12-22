@@ -1,32 +1,41 @@
 import type {Metadata} from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import {PageHeading} from '../components';
 import {instagram} from '../studio';
 
-export const metadata:Metadata={title:'Artist · Rukshan (Loku Malli)',description:'Meet Rukshan (Loku Malli), master tattoo and piercing artist at Southern Star Tattoo, with experience since 2010.'};
+export const metadata:Metadata={title:'Artist · Rukshan (Loku Malli)',description:'Meet Rukshan (Loku Malli), national award-winning tattoo artist and piercer at Southern Star Tattoo, with experience since 2010.'};
 
 export default function Artists(){
   return <>
     <PageHeading
       label="The people behind the art"
       title={["Meet the artist.","Rukshan."]}
-      description="Master Artist · Tattooing and piercing · Experience since 2010"
+      description="National award-winning tattoo artist · Tattooing and piercing · Experience since 2010"
       href="/work"
       cta="Explore the portfolio"
     />
     <section className="artist-profile shell">
-      <div className="artist-profile-portrait" role="img" aria-label="Artist profile for Rukshan, also known as Loku Malli">
-        <span className="artist-portrait-monogram">R</span>
-        <span className="artist-portrait-caption"><strong>Rukshan</strong><small>LOKU MALLI · MASTER ARTIST</small></span>
-      </div>
+      <figure className="artist-profile-image">
+        <Image src="/artists/rukshan.webp" alt="Rukshan (Loku Malli), tattoo artist at Southern Star Tattoo" width={1400} height={1794} sizes="(max-width: 760px) 100vw, 46vw" priority/>
+        <figcaption><span>Rukshan</span>Loku Malli · Tattoo artist</figcaption>
+      </figure>
       <div className="artist-profile-copy">
         <p className="eyebrow">Meet the artist</p>
         <h2>Rukshan<br/><span>(Loku Malli)</span></h2>
         <p className="artist-role">Master Artist <span>·</span> Experience since 2010</p>
+        <p>Rukshan is a national award-winning tattoo artist, recognised for his creativity, artistic skill and dedication to the craft.</p>
         <p>Introduced to the tattoo industry at a young age, Rukshan (Loku Malli) developed a lasting passion for tattooing and piercing and grew into an integral part of the industry.</p>
         <p>His experience running a local tattoo studio has given him a practical understanding of tattoo culture in Sri Lanka, along with a deep appreciation for the art, creativity and individuality behind every tattoo.</p>
         <div className="artist-actions"><Link className="button" href="/work">Explore the work ↗</Link><a className="underlink" href={instagram}>Follow the studio ↗</a></div>
       </div>
+    </section>
+    <section className="artist-credentials shell" aria-label="Artist highlights">
+      <dl>
+        <div><dt>Recognition</dt><dd>National Award Winner</dd></div>
+        <div><dt>Experience</dt><dd>Since 2010</dd></div>
+        <div><dt>Craft</dt><dd>Tattoo &amp; Piercing</dd></div>
+      </dl>
     </section>
     <section className="artist-approach shell">
       <div><p className="eyebrow">The Southern Star approach</p><h2>Built for<br/><span>creativity.</span></h2></div>
