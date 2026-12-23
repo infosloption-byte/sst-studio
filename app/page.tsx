@@ -7,10 +7,12 @@ import { Cover } from './cover';
 import { SectionHeading } from './components';
 import { SocialSection } from './social';
 import { HomeReviews } from './review-components';
+import { loadReviews } from './reviews-source';
 
-export default function Home() {
+export default async function Home() {
+  const reviews=await loadReviews(undefined,6);
   return <div className="front">
-    <Cover/>
+    <Cover reviews={reviews}/>
 
     <section className="shell picks" id="selected">
       <SectionHeading title={<>Selected work<span>.</span></>} description="Explore detail, contrast and composition through a selection of finished tattoos. Find inspiration for your own piece." href="/work" cta="Explore the full portfolio"/>
