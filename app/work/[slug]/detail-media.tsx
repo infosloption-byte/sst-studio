@@ -20,7 +20,7 @@ export function DetailMedia({item}:{item:PortfolioMedia}){
     </>:<div className="detail-stage detail-video-stage">
       {playing?<><iframe src={'https://www.youtube-nocookie.com/embed/'+item.youtubeId+'?autoplay=1&playsinline=1&rel=0'} title={item.title+' — Southern Star Tattoo'} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/><button type="button" className="detail-video-close icon-button" onClick={()=>setPlaying(false)}>Close video ×</button></>:<button className="detail-play-button" type="button" onClick={()=>setPlaying(true)} aria-label={'Play '+item.title}>
         <span className="detail-video-placeholder"><Image src="/logo.webp" alt="" width={124} height={130}/></span>
-        <img src={item.src} alt={item.alt} className={thumbReady?'ready':''} onLoad={()=>setThumbReady(true)} onError={()=>setThumbReady(false)} ref={el=>{if(el&&el.complete&&el.naturalWidth>0)setThumbReady(true)}}/>
+        <Image src={item.src} alt={item.alt} fill sizes="(max-width:760px) 94vw, 60vw" className={thumbReady?'ready':''} onLoad={()=>setThumbReady(true)} onError={()=>setThumbReady(false)} ref={el=>{if(el&&el.complete&&el.naturalWidth>0)setThumbReady(true)}}/>
         <span className="detail-play-label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 5 12 7-12 7z"/></svg> Play studio video</span>
       </button>}
     </div>}
