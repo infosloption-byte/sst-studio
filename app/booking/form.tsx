@@ -42,7 +42,7 @@ export function BookingForm({initial}:{initial?:string}) {
       <div><p className="eyebrow">Appointment request</p><h2>Let’s make it <span>happen.</span></h2></div>
       <p className="booking-step-count">0{step+1} <span>/ 04</span></p>
     </div>
-    <div className="booking-progress" aria-label={'Step '+(step+1)+' of 4'}>{steps.map((label,index)=><span key={label} className={index<=step?'is-active':''} title={label}/>)}</div>
+    <div className="booking-progress" role="progressbar" aria-label="Appointment request progress" aria-valuemin={1} aria-valuemax={4} aria-valuenow={step+1} aria-valuetext={`Step ${step+1} of 4: ${steps[step]}`}>{steps.map((label,index)=><span key={label} className={index<=step?'is-active':''} title={label}/>)}</div>
     <div className="booking-step-label"><span>STEP 0{step+1}</span><span>{steps[step]}</span></div>
 
     {step===0&&<div className="booking-step-panel">
@@ -57,25 +57,25 @@ export function BookingForm({initial}:{initial?:string}) {
 
     {step===1&&<div className="booking-step-panel">
       <h3>Choose your date.</h3><p className="booking-helper">Select the date you would prefer. The studio will check availability and confirm it with you.</p>
-      <label>Preferred date<input type="date" value={date} min={minDate} onChange={e=>setDate(e.target.value)} required/></label>
+      <label>Preferred date<input type="date" value={date} min={minDate} onChange={e=>setDate(e.target.value)} aria-invalid={!!error&&!date} required/></label>
       <p className="booking-inline-note">Your selected date is a preference only. No appointment is reserved until the studio confirms it.</p>
     </div>}
 
     {step===2&&<div className="booking-step-panel">
       <h3>What time works?</h3><p className="booking-helper">Choose the time that suits you best. This is a requested time, not a live availability slot.</p>
-      <label>Preferred time<input type="time" value={time} onChange={e=>setTime(e.target.value)} required/></label>
+      <label>Preferred time<input type="time" value={time} onChange={e=>setTime(e.target.value)} aria-invalid={!!error&&!time} required/></label>
       <p className="booking-inline-note">If your preferred time is unavailable, the studio will contact you to arrange another time.</p>
     </div>}
 
     {step===3&&<div className="booking-step-panel">
       <h3>Your details.</h3><p className="booking-helper">We’ll include these details in your WhatsApp appointment request to the selected studio.</p>
-      <label>Full name<input value={name} onChange={e=>setName(e.target.value)} autoComplete="name" required maxLength={100} placeholder="Your name"/></label>
-      <label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required maxLength={254} placeholder="you@example.com"/></label>
-      <label>Contact number<input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} autoComplete="tel" required maxLength={30} placeholder="+94 …"/></label>
+      <label>Full name<input value={name} onChange={e=>setName(e.target.value)} aria-invalid={!!error&&!name.trim()} autoComplete="name" required maxLength={100} placeholder="Your name"/></label>
+      <label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} aria-invalid={!!error&&!email.trim()} autoComplete="email" required maxLength={254} placeholder="you@example.com"/></label>
+      <label>Contact number<input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} aria-invalid={!!error&&!phone.trim()} autoComplete="tel" required maxLength={30} placeholder="+94 …"/></label>
       <div className="booking-review"><p className="eyebrow">Request summary</p><div><span>Service</span><strong>{service}</strong></div><div><span>Studio</span><strong>{selected.name}</strong></div><div><span>Date</span><strong>{date}</strong></div><div><span>Time</span><strong>{time}</strong></div></div>
     </div>}
 
-    {error&&<p className="booking-error" role="alert">{error}</p>}
+    {error&&<p className="booking-error" id="booking-error" role="alert">{error}</p>}
     <div className="booking-flow-actions">
       {step>0&&<button type="button" className="booking-back" onClick={back}>← Back</button>}
       {step<3?<button type="button" className="button" onClick={next}>Continue <span aria-hidden="true">→</span></button>:<button type="submit" className="button">Send request on WhatsApp ↗</button>}

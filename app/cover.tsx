@@ -53,7 +53,7 @@ export function Cover({reviews:data}:{reviews:ReviewCollection}){
       <Image key={image.src} src={image.src} alt={image.alt} aria-hidden={i!==index} className={i===index?'show':''} fill preload={i===0} sizes="(max-width:760px) 100vw,76vw"/>
     )}</div>
     <div className="shell cover-copy" aria-live={playing?'off':'polite'}>
-      <div key={index} className="slide-title"><p className="eyebrow">{slide.label}</p>
+      <div key={index} className="slide-title" role="group" aria-roledescription="slide" aria-label={`Slide ${index+1} of ${slides.length}`}><p className="eyebrow">{slide.label}</p>
         {showReviews&&<div className="cover-title-rating">
           <strong>{data.rating.toFixed(1)}</strong>
           <span className="review-stars" role="img" aria-label={data.rating.toFixed(1)+' out of 5 stars'}>{Array.from({length:5},(_,i)=><span aria-hidden="true" className={data.rating>=i+1?'filled':''} key={i}>★</span>)}</span>
@@ -78,13 +78,13 @@ export function Cover({reviews:data}:{reviews:ReviewCollection}){
       </div></div>}
     </div>
     <div className="shell deck">
-      <div className="steps">{slides.map((s,i)=><button key={s.label} aria-current={i===index} aria-label={'Show '+s.label} onClick={()=>go(i)}><i/></button>)}</div>
+      <div className="steps" role="group" aria-label="Choose a studio highlight">{slides.map((s,i)=><button type="button" key={s.label} aria-current={i===index} aria-label={'Show '+s.label} onClick={()=>go(i)}><i/></button>)}</div>
       <div className="switches">
-        <button aria-label={playing?'Pause slideshow':'Play slideshow'} onClick={()=>setPlaying(!playing)}>
+        <button type="button" aria-label={playing?'Pause slideshow':'Play slideshow'} onClick={()=>setPlaying(!playing)}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={playing?'M3 2h3v12H3zM10 2h3v12h-3z':'M3 1l11 7-11 7z'}/></svg>
         </button>
-        <button aria-label="Previous slide" onClick={()=>go(index-1)}>←</button>
-        <button aria-label="Next slide" onClick={()=>go(index+1)}>→</button>
+        <button type="button" aria-label="Previous slide" onClick={()=>go(index-1)}>←</button>
+        <button type="button" aria-label="Next slide" onClick={()=>go(index+1)}>→</button>
       </div>
     </div>
   </section>
