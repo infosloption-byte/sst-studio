@@ -6,9 +6,9 @@ import { HeadingCopy, SectionHeading } from './components';
 
 export function Flash(){
   return <section className="shell feature-block">
-    <SectionHeading title={<>Tattoo styles<span>.</span></>} description="From delicate linework to expressive colour, explore fourteen approaches to tattoo art and discover the styles you connect with." href="/tattoo-styles" cta="Compare tattoo styles"/>
+    <SectionHeading title={<>Tattoo styles<span>.</span></>} description="From delicate linework to expressive colour, explore fourteen approaches to tattoo art and discover the styles you connect with." href="/tattoo" cta="Compare tattoo styles"/>
     <div className="flash-row">{styles.map(s=>
-      <Link href={'/tattoo-styles#'+s.id} key={s.id}>
+      <Link href={'/tattoo#'+s.id} key={s.id}>
         <div className="drawing"><Image src={'/'+s.id+'.webp'} alt={s.art+' illustration'} fill sizes="(max-width:480px) 45vw, (max-width:900px) 24vw, 14vw"/></div>
         <div className="flash-label"><h3>{s.name}</h3><span aria-hidden="true">↗</span></div>
       </Link>
@@ -41,7 +41,7 @@ export function SessionProcess(){
     <SectionHeading eyebrow="From consultation to aftercare" title={<>Your tattoo<br/>journey<span>.</span></>} description="We’ll help you shape the idea, talk through the design and prepare for your appointment. Know what to expect from the first conversation through to aftercare." href="/booking" cta="Start a consultation"/>
     <div className="process-grid">
       <article><h3>Share your idea.</h3><p>Send us your inspiration, placement, approximate size and preferred studio. Our team can discuss availability and a quote.</p><Link className="underlink" href="/booking">Book a consultation ↗</Link></article>
-      <article><h3>Make it yours.</h3><p>Discuss the composition, size, linework and shading with your artist. Review the design and placement before your session.</p><Link className="underlink" href="/tattoo-styles">Explore tattoo styles ↗</Link></article>
+      <article><h3>Make it yours.</h3><p>Discuss the composition, size, linework and shading with your artist. Review the design and placement before your session.</p><Link className="underlink" href="/tattoo">Explore tattoo styles ↗</Link></article>
       <article><h3>Care for your art.</h3><p>Follow the aftercare guidance from your artist as your tattoo heals. Contact the studio if you have questions about caring for your new ink.</p><Link className="underlink" href="/aftercare">Read aftercare ↗</Link></article>
     </div>
     <div className="piercing-note"><div><h3>Interested in piercing?</h3><p>Get in touch about your preferred placement, jewellery options and appointment availability.</p></div><Link className="button" href="/piercing">Explore piercing ↗</Link></div>

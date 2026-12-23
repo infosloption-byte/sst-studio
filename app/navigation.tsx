@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { socialLinks, threads } from './studio';
-const links = [['Home','/'],['Our work','/work'],['Tattoo styles','/tattoo-styles'],['Piercing','/piercing'],['Artists','/artists'],['The studio','/studio'],['Aftercare','/aftercare'],['Journal','/journal'],['Reviews','/reviews'],['Contact & booking','/booking']];
+const links = [['Home','/'],['Our work','/work'],['Tattoo','/tattoo'],['Piercing','/piercing'],['Artists','/artists'],['The studio','/studio'],['Aftercare','/aftercare'],['Journal','/journal'],['Reviews','/reviews'],['Contact & booking','/booking']];
 export function Navigation(){
   const path=usePathname(); const [open,setOpen]=useState(false); const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{ dialog.current?.close(); setOpen(false); },[path]);
@@ -12,7 +12,7 @@ export function Navigation(){
   const active=(href:string)=>href==='/'?path==='/':path===href||path.startsWith(href+'/');
   return <header className="header"><div className="shell header-inner">
     <Link className="brand" href="/" aria-label="Southern Star Tattoo home"><Image src="/logo.webp" alt="" width={60} height={63}/><span>SOUTHERN STAR<br/><small>TATTOO STUDIO</small></span></Link>
-    <nav className="desktop-nav" aria-label="Main navigation">{[['Work','/work'],['Tattoo styles','/tattoo-styles'],['Studio','/studio'],['Reviews','/reviews']].map(([label,href])=><Link className={href==='/reviews'?'reviews-nav':undefined} key={href} href={href} aria-current={active(href)?'page':undefined}>{label}</Link>)}</nav>
+    <nav className="desktop-nav" aria-label="Main navigation">{[['Work','/work'],['Tattoo','/tattoo'],['Piercing','/piercing'],['Studio','/studio'],['Reviews','/reviews']].map(([label,href])=><Link className={href==='/reviews'?'reviews-nav':undefined} key={href} href={href} aria-current={active(href)?'page':undefined}>{label}</Link>)}</nav>
     <div className="nav-actions"><Link className="book-link" href="/booking">Book a session ↗</Link><button className="menu-button" aria-expanded={open} aria-controls="main-menu" onClick={()=>{dialog.current?.showModal();setOpen(true)}}>Menu <span aria-hidden="true">☰</span></button></div>
     </div><dialog ref={dialog} id="main-menu" className="menu-dialog" onClose={()=>setOpen(false)} aria-label="Website navigation">
       <div className="shell menu-content"><div className="menu-top"><Image src="/logo.webp" width={81} height={85} alt="Southern Star Tattoo"/><button className="menu-button" onClick={()=>dialog.current?.close()}>Close ×</button></div>

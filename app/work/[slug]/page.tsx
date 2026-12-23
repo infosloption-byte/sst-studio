@@ -52,12 +52,12 @@ export default async function Project({params}:Props){
     <nav className="detail-breadcrumb" aria-label="Breadcrumb"><Link href="/work">← All work</Link><span aria-hidden="true">/</span><span aria-current="page">{item.title}</span></nav>
     <header className="detail-heading heading-row">
       <div className="heading-title"><TwoLineTitle lines={lines}/></div>
-      <HeadingCopy description={item.kind==='photo'?item.alt+'.':'Explore this tattoo in motion from the official Southern Star Tattoo video channel.'} href={primary?'/tattoo-styles#'+primary.id:'/tattoo-styles'} cta={'Explore '+item.category.toLowerCase()}/>
+      <HeadingCopy description={item.kind==='photo'?item.alt+'.':'Explore this tattoo in motion from the official Southern Star Tattoo video channel.'} href={primary?'/tattoo#'+primary.id:'/tattoo'} cta={'Explore '+item.category.toLowerCase()}/>
     </header>
     <section className="detail-showcase" aria-label="Featured tattoo">
       <DetailMedia item={item}/>
       <aside className="detail-information">
-        <div><h2>Style &amp; inspiration<span>.</span></h2><div className="detail-tags">{tags.map(s=><Link key={s.id} href={'/tattoo-styles#'+s.id}>{s.name} <span aria-hidden="true">↗</span></Link>)}</div></div>
+        <div><h2>Style &amp; inspiration<span>.</span></h2><div className="detail-tags">{tags.map(s=><Link key={s.id} href={'/tattoo#'+s.id}>{s.name} <span aria-hidden="true">↗</span></Link>)}</div></div>
         {primary&&<p>{primary.description}</p>}
         <div className="detail-booking"><h3>Make it yours<span>.</span></h3><p>Like this approach? Share your inspiration, preferred placement and approximate size with our artists to start planning your own tattoo.</p><Link className="button" href={'/booking'+(primary?'?style='+primary.id:'')}>Discuss your tattoo ↗</Link><Link className="underlink" href="/studio">Choose a studio ↗</Link></div>
       </aside>

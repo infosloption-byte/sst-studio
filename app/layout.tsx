@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </div></div>
       <div className="footer-grid">
         <Link href="/" aria-label="Southern Star Tattoo home"><Image src="/logo.webp" width={124} height={130} alt="Southern Star Tattoo" /></Link>
-        <div><p className="eyebrow">Explore</p><Link href="/work">Our work</Link><Link href="/tattoo-styles">Tattoo styles</Link><Link href="/piercing">Piercing</Link><Link href="/studio">The studio</Link></div>
+        <div><p className="eyebrow">Explore</p><Link href="/work">Our work</Link><Link href="/tattoo">Tattoo</Link><Link href="/piercing">Piercing</Link><Link href="/studio">The studio</Link></div>
         <div><p className="eyebrow">Information</p><Link href="/artists">Artists</Link><Link href="/aftercare">Aftercare</Link><Link href="/journal">Journal</Link><Link href="/reviews">Reviews</Link><Link href="/booking">Contact & booking</Link></div>
         <div><p className="eyebrow">Connect</p>{socialLinks.map(s=><a key={s.name} href={s.href}>{s.name}<span className="outbound" aria-hidden="true"/></a>)}<a href={threads}>Threads<span className="outbound" aria-hidden="true"/></a></div>
         {studios.map(s=><div className="footer-studio" key={s.name}>

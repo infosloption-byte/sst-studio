@@ -27,7 +27,7 @@ export default function Home() {
     <section className="paper"><div className="shell spread">
       <div><p className="eyebrow">Southern Star Tattoo</p><h2>Plan your <br/>visit<span>.</span></h2></div>
       <div className="directory"><p className="directory-intro">Planning a session in Sri Lanka? Explore your options and find the right studio for your next tattoo or piercing.</p>
-        <Link href="/tattoo-styles">Custom tattoos <span>↗</span></Link>
+        <Link href="/tattoo">Custom tattoos <span>↗</span></Link>
         <Link href="/piercing">Piercing <span>↗</span></Link>
         <Link href="/studio">Our studios <span>↗</span></Link>
         <Link href="/aftercare">Aftercare <span>↗</span></Link>
