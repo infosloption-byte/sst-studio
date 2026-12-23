@@ -2,21 +2,30 @@ import type { MetadataRoute } from 'next';
 import { portfolioMedia } from './portfolio-media';
 import { siteUrl } from './seo';
 
-const staticRoutes = [
-  '/',
-  '/work',
-  '/tattoo',
-  '/piercing',
-  '/artists',
-  '/studio',
-  '/aftercare',
-  '/journal',
-  '/reviews',
-  '/booking',
+const staticRoutes: Array<{path:string;priority:number;changeFrequency:MetadataRoute.Sitemap[number]['changeFrequency']}> = [
+  {path:'/',priority:1,changeFrequency:'weekly'},
+  {path:'/work',priority:0.9,changeFrequency:'weekly'},
+  {path:'/tattoo',priority:0.8,changeFrequency:'monthly'},
+  {path:'/piercing',priority:0.8,changeFrequency:'monthly'},
+  {path:'/booking',priority:0.8,changeFrequency:'monthly'},
+  {path:'/studio',priority:0.7,changeFrequency:'monthly'},
+  {path:'/artists',priority:0.7,changeFrequency:'monthly'},
+  {path:'/aftercare',priority:0.6,changeFrequency:'yearly'},
+  {path:'/journal',priority:0.6,changeFrequency:'monthly'},
+  {path:'/reviews',priority:0.6,changeFrequency:'weekly'},
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...staticRoutes, ...portfolioMedia.map((item) => '/work/' + item.id)].map((path) => ({
-    url: siteUrl + path,
+  const pages:MetadataRoute.Sitemap=staticRoutes.map(({path,priority,changeFrequency})=>({
+    url:siteUrl+path,
+    priority,
+    changeFrequency,
   }));
+  const projects:MetadataRoute.Sitemap=portfolioMedia.map(item=>({
+    url:siteUrl+'/work/'+item.id,
+    priority:0.6,
+    changeFrequency:'yearly',
+    images:[siteUrl+item.src],
+  }));
+  return [...pages,...projects];
 }
