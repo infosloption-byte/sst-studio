@@ -40,7 +40,15 @@ export default function Artists(){
     <section className="artist-work shell" aria-labelledby="artist-work-title">
       <div className="artist-section-head">
         <div><p className="eyebrow">In the studio</p><h2 id="artist-work-title">Rukshan<br/><span>at work.</span></h2></div>
-        <p>From the first conversation to the finishing wipe, see how a session with Rukshan comes together.</p>
+        <div className="artist-section-intro">
+          <p>A session with Rukshan starts with your idea. He takes time to understand your references, preferred style and placement, so the design suits both you and the part of the body it will live on.</p>
+          <p>With experience since 2010 across tattooing and piercing, he works with care from the first line to the finishing wipe, with safe practices and clear communication throughout. Watch the video to see a session come together.</p>
+          <ol className="artist-steps">
+            <li><span>01</span>Talk through your idea</li>
+            <li><span>02</span>Agree design and placement</li>
+            <li><span>03</span>Ink with care</li>
+          </ol>
+        </div>
       </div>
       <div className="artist-work-grid">
         <figure className="artist-work-photo">
@@ -54,11 +62,15 @@ export default function Artists(){
     <section className="artist-awards shell" aria-labelledby="artist-awards-title">
       <div className="artist-section-head">
         <div><p className="eyebrow">21st National Awards · 4 March 2018</p><h2 id="artist-awards-title">Recognised<br/><span>nationally.</span></h2></div>
-        <ul className="artist-award-list">
-          <li><strong>Winner</strong><span>Colour Tattoo</span></li>
-          <li><strong>1st Runner Up</strong><span>Black Work Tattoo</span></li>
-        </ul>
+        <div className="artist-section-intro">
+          <p>Rukshan&apos;s work has been honoured on a national stage. At the 21st National Awards, held on 4 March 2018, he took home two trophies in two very different disciplines.</p>
+          <p>He won the Colour Tattoo category and placed first runner up in Black Work, recognition of his range with both rich colour and bold black ink.</p>
+        </div>
       </div>
+      <ul className="artist-award-list">
+        <li><span>Colour Tattoo</span><strong>Winner</strong></li>
+        <li><span>Black Work Tattoo</span><strong>1st Runner Up</strong></li>
+      </ul>
       <div className="artist-award-gallery">
         <figure><Image src="/artists/award-presentation.webp" alt="Rukshan holding both National Awards trophies beside a client showing a sea turtle tattoo" width={741} height={1258} sizes="(max-width: 760px) 100vw, 27vw"/></figure>
         <figure><Image src="/artists/award-trophies.webp" alt="Trophies for Colour Tattoo winner and Black Work Tattoo first runner up" width={505} height={679} sizes="(max-width: 760px) 50vw, 33vw"/></figure>
