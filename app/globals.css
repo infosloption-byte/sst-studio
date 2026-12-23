@@ -816,3 +816,18 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
  .studio-visit-invite,.studio-guest-note{padding:clamp(1.5rem,4.5vw,2.5rem)}
  .studio-guest-note{border-left:0;border-top:1px solid var(--line)}
 }
+/* Artist photos follow the height of the text beside them */
+@media(min-width:761px){
+.artist-profile,.artist-approach{align-items:stretch}
+.artist-profile{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,4vw,4rem)}
+.artist-approach{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(2rem,4vw,4rem)}
+.artist-profile-image,.artist-approach-photo{position:relative;min-height:100%;overflow:hidden}
+.artist-profile-image img,.artist-approach-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.artist-profile-image img{object-position:50% 12%}
+.artist-approach-photo img{object-position:50% 8%}
+.artist-profile-copy,.artist-approach-copy{align-self:center;max-width:none}
+.artist-profile-copy>:first-child,.artist-approach-copy>:first-child{margin-top:0}
+.artist-actions{margin-bottom:0}
+}
+.artist-profile-copy>p:not(.eyebrow):not(.artist-role),.artist-approach-copy>p:not(.eyebrow){max-width:none;font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.8}
+.artist-approach-copy>a{margin-top:.4rem}
