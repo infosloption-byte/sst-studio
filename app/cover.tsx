@@ -54,13 +54,14 @@ export function Cover({reviews:data}:{reviews:ReviewCollection}){
     )}</div>
     <div className="shell cover-copy" aria-live={playing?'off':'polite'}>
       <div key={index} className="slide-title"><p className="eyebrow">{slide.label}</p>
+        {showReviews&&<div className="cover-title-rating">
+          <strong>{data.rating.toFixed(1)}</strong>
+          <span className="review-stars" role="img" aria-label={data.rating.toFixed(1)+' out of 5 stars'}>{Array.from({length:5},(_,i)=><span aria-hidden="true" className={data.rating>=i+1?'filled':''} key={i}>★</span>)}</span>
+        </div>}
         <h1>{slide.lines[0]}<br/>{slide.lines[1]}<span>.</span></h1>
       </div>
       {showReviews?<div className="cover-description cover-reviews">
-        <div className="cover-rating">
-          <strong>{data.rating.toFixed(1)}</strong>
-          <div><span className="review-stars" role="img" aria-label={data.rating.toFixed(1)+' out of 5 stars'}>{Array.from({length:5},(_,i)=><span aria-hidden="true" className={data.rating>=i+1?'filled':''} key={i}>★</span>)}</span><small>{data.total.toLocaleString('en-US')} Google reviews</small></div>
-        </div>
+        <p className="cover-review-count">{data.total.toLocaleString('en-US')} Google reviews</p>
         <div className="cover-review-track">{reviews.map((r,i)=><figure key={r.id} className={i===review?'show':''} aria-hidden={i!==review}>
           <p>{r.text}</p>
           <figcaption><strong>{r.author}</strong><span>{reviewDate(r.date)}{r.summary?' · Review summary':''}</span></figcaption>

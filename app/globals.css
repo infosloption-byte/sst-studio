@@ -836,9 +836,11 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .artist-approach-copy>a{margin-top:.4rem}
 /* Google reviews slide in the home cover */
 .cover-reviews{width:100%;background:#0b0b0bd9;border:1px solid #ffffff2b;padding:clamp(1rem,1.8vw,1.6rem);margin-bottom:0}
-.cover-rating{display:flex;align-items:center;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid #ffffff2b}
-.cover-rating strong{font:800 3.4rem/1 var(--display)}
-.cover-rating small{display:block;color:var(--muted);font-size:.8rem}
+.cover-title-rating{display:flex;align-items:center;gap:clamp(.8rem,1.5vw,1.4rem);margin-top:1.3rem}
+.cover-title-rating strong{font:800 clamp(3.4rem,6vw,6rem)/1 var(--display)}
+.cover-title-rating .review-stars{font-size:clamp(1.8rem,3.4vw,3.4rem);line-height:1;gap:.12em}
+.cover-title-rating+h1{margin-top:.6rem}
+.cover-reviews .cover-review-count{font-size:.75rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:.8rem;border-bottom:1px solid #ffffff2b}
 .cover-review-track{display:grid;margin-top:1rem}
 .cover-review-track figure{grid-area:1/1;margin:0;visibility:hidden;opacity:0;transition:opacity .4s ease}
 .cover-review-track figure.show{visibility:visible;opacity:1}
@@ -851,7 +853,8 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .cover-review-nav a{margin-left:auto;color:var(--white);white-space:nowrap}
 .cover-review-nav>span{white-space:nowrap}
 @media(max-width:760px){
-.cover-reviews{padding:.85rem}.cover-rating{padding-bottom:.6rem}.cover-rating strong{font-size:2.4rem}
+.cover-reviews{padding:.85rem}.cover-title-rating{margin-top:.6rem}.cover-title-rating strong{font-size:2.6rem}.cover-title-rating .review-stars{font-size:1.5rem}
+.cover-copy:has(.cover-reviews){padding-top:2.5rem}
 .cover-review-track{margin-top:.7rem}.cover-reviews .cover-review-track p{font-size:.88rem;line-height:1.55}
 .cover-review-nav{margin-top:.6rem}
 }
