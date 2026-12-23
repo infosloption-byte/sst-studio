@@ -858,3 +858,60 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .cover-review-track{margin-top:.7rem}.cover-reviews .cover-review-track p{font-size:.88rem;line-height:1.55}
 .cover-review-nav{margin-top:.6rem}
 }
+
+
+/* Tattoo aftercare page */
+.aftercare-intro{padding-block:clamp(2.5rem,5vw,4.5rem);max-width:1100px}
+.aftercare-intro>.eyebrow{margin-bottom:1rem}
+.aftercare-lead{font:800 clamp(2rem,4vw,3.8rem)/1.05 var(--display);text-transform:uppercase;max-width:24ch;margin-bottom:1.2rem}
+.aftercare-intro>p:last-child{max-width:72ch;color:var(--muted);font-size:1.05rem;line-height:1.8}
+.aftercare-steps{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,7vw,7rem);padding-block:clamp(3rem,7vw,6rem);border-top:1px solid var(--line)}
+.aftercare-section-heading h2{font-size:clamp(3rem,5.6vw,5.8rem);margin:.8rem 0 1rem}
+.aftercare-section-heading h2 span,.aftercare-healing h2 span,.aftercare-sun h2 span,.aftercare-contact h2 span{color:var(--red)}
+.aftercare-section-heading>p:last-child{max-width:38ch;color:var(--muted);line-height:1.7}
+.aftercare-step-list{border-top:1px solid var(--line)}
+.aftercare-step{display:grid;grid-template-columns:42px 1fr;gap:1.1rem;padding:1.45rem 0;border-bottom:1px solid var(--line)}
+.aftercare-number{color:var(--red);font-weight:800;font-size:.82rem;letter-spacing:.12em;padding-top:.25rem}
+.aftercare-step h3{font-size:clamp(1.8rem,3vw,2.8rem);margin-bottom:.65rem}
+.aftercare-step p{color:var(--muted);line-height:1.8;max-width:68ch}
+.aftercare-donts{background:#e8e4db;color:#111;padding-block:clamp(3rem,7vw,6rem)}
+.aftercare-donts .eyebrow,.aftercare-donts .aftercare-section-heading>p:last-child{color:#5e5953}
+.aftercare-donts .aftercare-section-heading h2 span{color:#a34f4b}
+.aftercare-donts-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,7vw,7rem)}
+.aftercare-dont-list{list-style:none;padding:0;margin:0;border-top:1px solid #c7c0b7}
+.aftercare-dont-list li{display:grid;grid-template-columns:30px 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid #c7c0b7;align-items:start}
+.aftercare-dont-list li>span{font-size:1.6rem;line-height:1;color:#a34f4b;font-weight:700}
+.aftercare-dont-list p{line-height:1.7;color:#3e3934}
+.aftercare-healing{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,7vw,7rem);padding-block:clamp(3.5rem,7vw,6.5rem);border-bottom:1px solid var(--line)}
+.aftercare-healing h2,.aftercare-sun h2,.aftercare-contact h2{font-size:clamp(3rem,5.6vw,5.8rem);margin-top:.8rem}
+.aftercare-healing-copy{display:flex;flex-direction:column;gap:1.2rem;color:var(--muted);line-height:1.8}
+.aftercare-warning{border:1px solid #a34f4b;padding:1.3rem 1.4rem;background:#a34f4b12}
+.aftercare-warning strong{display:block;color:var(--white);font-size:1.05rem;margin-bottom:.5rem}
+.aftercare-warning p{color:var(--muted)}
+.aftercare-sun{padding-block:clamp(3rem,6vw,5.5rem)}
+.aftercare-sun>p:last-child{max-width:65ch;color:var(--muted);line-height:1.8;margin-top:1.2rem;font-size:1.05rem}
+.aftercare-contact{background:var(--white);color:var(--black);padding-block:clamp(3rem,6vw,5.5rem)}
+.aftercare-contact .eyebrow{color:#625c55}
+.aftercare-contact h2 span{color:#a34f4b}
+.aftercare-contact-heading{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end}
+.aftercare-contact-heading>p{color:#514d48;max-width:48ch;line-height:1.8;padding-bottom:.4rem}
+.aftercare-contact .location-grid{margin-top:2rem}
+.aftercare-contact .location{border-color:#c8c1b7;background:#f1ede4}
+.aftercare-contact .location h2{color:var(--black)}
+.aftercare-contact .location address{color:#55514c}
+.aftercare-contact .location .phone{color:var(--black)}
+.aftercare-contact .location .button{background:var(--black);border-color:var(--black);color:var(--white)}
+.aftercare-contact .location .button:hover{background:var(--red);border-color:var(--red);color:var(--black)}
+.aftercare-disclaimer{padding-block:1.5rem 2rem;color:var(--muted);font-size:.78rem;line-height:1.7}
+/* Improve legibility of the desktop header navigation and actions. */
+@media(min-width:1001px){
+ .desktop-nav a,.nav-actions a,.menu-button{font-size:.9rem;letter-spacing:.065em}
+ .desktop-nav{gap:clamp(1.1rem,2.1vw,2.35rem)}
+}
+@media(max-width:760px){
+ .aftercare-steps,.aftercare-donts-inner,.aftercare-healing,.aftercare-contact-heading{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+ .aftercare-contact .location-grid{grid-template-columns:minmax(0,1fr)}
+ .aftercare-intro>p:last-child{font-size:1rem}
+ .aftercare-step{grid-template-columns:32px 1fr;gap:.8rem}
+ .aftercare-step h3{font-size:2rem}
+}
