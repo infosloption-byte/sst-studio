@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {PageHeading} from '../components';
 import {instagram} from '../studio';
 
-export const metadata:Metadata={title:'Artist · Rukshan (Loku Malli)',description:'Meet Rukshan (Loku Malli), national award-winning tattoo artist and piercer at Southern Star Tattoo, with experience since 2010.'};
+export const metadata:Metadata={title:'Tattoo Artist Rukshan (Loku Malli)',description:'Meet Rukshan (Loku Malli), Master Artist at Southern Star Tattoo. Explore his tattoo and piercing experience since 2010 and national award recognition.',alternates:{canonical:'/artists'}};
 
 export default function Artists(){
   return <>

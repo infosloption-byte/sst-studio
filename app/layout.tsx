@@ -5,17 +5,55 @@ import Link from 'next/link';
 import { Navigation } from './navigation';
 import { SocialIconLinks } from './social-icons';
 import { socialLinks, threads, studios, whatsapp } from './studio';
+import { SeoJsonLd } from './seo-json-ld';
+import { defaultDescription, siteName, siteUrl } from './seo';
 import './globals.css';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sst-studio-seven.vercel.app'),
-  title: { default: 'Southern Star Tattoo | Sri Lanka', template: '%s | Southern Star Tattoo' },
-  description: 'Award-winning tattoo and piercing studio in Hikkaduwa and Kadawatha, Sri Lanka. Explore our work and arrange your consultation.',
-  icons: { icon: '/logo.webp' },
-  openGraph: { siteName: 'Southern Star Tattoo', type: 'website', images: ['/logo.webp'] },
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  title: {
+    default: 'Tattoo & Piercing in Sri Lanka',
+    template: '%s | Southern Star Tattoo',
+  },
+  description: defaultDescription,
+  alternates: { canonical: '/' },
+  category: 'Arts & Entertainment',
+  icons: {
+    icon: '/logo.webp',
+    shortcut: '/logo.webp',
+    apple: '/logo.webp',
+  },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName,
+    title: 'Tattoo & Piercing in Sri Lanka | Southern Star Tattoo',
+    description: defaultDescription,
+    locale: 'en_LK',
+    images: [{ url: '/logo.webp', width: 512, height: 512, alt: 'Southern Star Tattoo logo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tattoo & Piercing in Sri Lanka | Southern Star Tattoo',
+    description: defaultDescription,
+    images: ['/logo.webp'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>
+    <SeoJsonLd />
     <a className="skip" href="#main">Skip to content</a>
     <Navigation />
     <main id="main">{children}</main>

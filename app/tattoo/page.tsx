@@ -3,8 +3,9 @@ import { StyleGuide } from './guide';
 import { HeadingCopy, TwoLineTitle } from '../components';
 
 export const metadata: Metadata = {
-  title: 'Tattoo',
-  description: 'Explore 14 tattoo styles including blackwork, fine line, Japanese, Old School and realism with illustrated references and finished work from Southern Star Tattoo.'
+  title: 'Tattoo Styles & Custom Tattoo Ideas',
+  description: 'Explore 14 tattoo styles, including blackwork, fine line, Japanese, Old School and realism. Browse visual references and finished tattoos from Southern Star Tattoo in Sri Lanka.',
+  alternates: { canonical: '/tattoo' }
 };
 export default function Tattoo(){
   return <section className="shell collection">

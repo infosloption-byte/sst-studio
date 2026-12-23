@@ -1,0 +1,57 @@
+import { email, socialLinks, studios } from './studio';
+import { absoluteUrl, siteName } from './seo';
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': absoluteUrl('/#organization'),
+      name: siteName,
+      url: absoluteUrl('/'),
+      logo: absoluteUrl('/logo.webp'),
+      email,
+      sameAs: socialLinks.map((item) => item.href),
+      description:
+        'A tattoo and piercing studio established in 2010, with locations in Hikkaduwa and Kadawatha, Sri Lanka.',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': absoluteUrl('/#website'),
+      url: absoluteUrl('/'),
+      name: siteName,
+      publisher: { '@id': absoluteUrl('/#organization') },
+      inLanguage: 'en',
+    },
+    ...studios.map((studio) => ({
+      '@type': 'TattooParlor',
+      '@id': absoluteUrl('/#studio-' + studio.name.toLowerCase()),
+      name: siteName + ' - ' + studio.name,
+      url: absoluteUrl('/studio#' + studio.name.toLowerCase()),
+      image: absoluteUrl('/logo.webp'),
+      telephone: '+' + studio.number,
+      email,
+      hasMap: studio.map,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: studio.address[0],
+        addressLocality: studio.name === 'Hikkaduwa' ? 'Hikkaduwa' : 'Kadawatha',
+        addressRegion: studio.name === 'Hikkaduwa' ? 'Southern Province' : 'Western Province',
+        ...(studio.name === 'Kadawatha' ? { postalCode: '11850' } : {}),
+        addressCountry: 'LK',
+      },
+      parentOrganization: { '@id': absoluteUrl('/#organization') },
+      areaServed: { '@type': 'Country', name: 'Sri Lanka' },
+      priceRange: 'Contact studio for pricing',
+    })),
+  ],
+};
+
+export function SeoJsonLd() {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }}
+    />
+  );
+}

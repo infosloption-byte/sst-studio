@@ -5,7 +5,7 @@ import { RatingPanel, ReviewCard, ReviewDisclosure } from '../review-components'
 import { googleReviewsUrl } from '../review-data';
 import { loadReviews } from '../reviews-source';
 
-export const metadata:Metadata={title:'Reviews',description:'Read Google review highlights and the rating for Southern Star Tattoo in Hikkaduwa, Sri Lanka.',alternates:{canonical:'/reviews'}};
+export const metadata:Metadata={title:'Client Reviews & Experiences',description:'Read client review highlights about tattoo and piercing experiences at Southern Star Tattoo. Visit the official Google listing for the full review information.',alternates:{canonical:'/reviews'}};
 
 export default async function ReviewsPage({searchParams}:{searchParams:Promise<{pageToken?:string|string[]}>}){
   const {pageToken}=await searchParams;

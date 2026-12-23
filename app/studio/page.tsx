@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type {Metadata} from 'next';
 import {PageHeading,Locations} from '../components';
 
-export const metadata:Metadata={title:'The Studio',description:'Discover Southern Star Tattoo, established in 2010, with studios in Hikkaduwa and Kadawatha, Sri Lanka.'};
+export const metadata:Metadata={title:'Tattoo Studios in Hikkaduwa & Kadawatha',description:'Discover Southern Star Tattoo, established in 2010. Explore our tattoo culture, experienced artists and studio locations in Hikkaduwa and Kadawatha, Sri Lanka.',alternates:{canonical:'/studio'}};
 
 export default function Studio(){
   return <>

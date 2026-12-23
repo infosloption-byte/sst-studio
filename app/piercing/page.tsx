@@ -3,8 +3,9 @@ import { PiercingGuide } from './guide';
 import { EditorialSection, HeadingCopy, Locations, TwoLineTitle } from '../components';
 
 export const metadata: Metadata = {
-  title: 'Piercing',
-  description: 'Explore ear, nose, face and body piercing placements at Southern Star Tattoo in Hikkaduwa and Kadawatha, Sri Lanka.'
+  title: 'Body, Ear, Nose & Face Piercing',
+  description: 'Explore ear, nose, face and body piercing placements at Southern Star Tattoo. Find your preferred piercing and contact our Hikkaduwa or Kadawatha studio in Sri Lanka.',
+  alternates: { canonical: '/piercing' }
 };
 export default function Piercing(){
   return <>

@@ -7,8 +7,9 @@ import { work } from '../work';
 import { instagram } from '../studio';
 
 export const metadata: Metadata = {
-  title:'Our Work',
-  description:'Explore Southern Star Tattoo projects by style, from delicate fine line tattoos to shaded wildlife and ornamental pieces.'
+  title:'Tattoo Portfolio & Tattoo Inspiration',
+  description:'Explore the Southern Star Tattoo portfolio, with custom tattoo photography and videos across fine line, blackwork, ornamental, wildlife and other styles.',
+  alternates:{canonical:'/work'}
 };
 export default function WorkPage(){
   return <>

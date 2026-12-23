@@ -2,8 +2,9 @@ import type {Metadata} from 'next';
 import {PageHeading,Locations} from '../components';
 
 export const metadata:Metadata={
-  title:'Tattoo Aftercare',
-  description:'Southern Star Tattoo’s practical guide to caring for a new tattoo: cleaning, moisturising, what to avoid and when to seek medical advice.'
+  title:'Tattoo Aftercare Guide',
+  description:'Read Southern Star Tattoo’s general guide to new tattoo care, gentle cleaning, healing, what to avoid, warning signs and long-term sun protection.',
+  alternates:{canonical:'/aftercare'}
 };
 
 const steps=[
