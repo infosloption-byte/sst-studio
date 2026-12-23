@@ -1,4 +1,4 @@
-import {absoluteUrl,siteName} from './seo';
+import {absoluteUrl} from './seo';
 
 type Props={
   path:string;

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PiercingGuide } from './guide';
 import { EditorialSection, HeadingCopy, Locations, TwoLineTitle } from '../components';
 import {PageSeoJsonLd} from '../page-seo-json-ld';
+import {absoluteUrl} from '../seo';
 
 export const metadata: Metadata = {
   title: 'Body, Ear, Nose & Face Piercing',
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/piercing' }
 };
 export default function Piercing(){
-  return <><PageSeoJsonLd path="/piercing" name="Body, Ear, Nose & Face Piercing" description="Explore professional body, ear, nose and face piercing services at Southern Star Tattoo in Sri Lanka." entity={{'@type':'Service',name:'Body piercing services',serviceType:'Body piercing',description:'Piercing consultations and body piercing services at Southern Star Tattoo studios in Hikkaduwa and Kadawatha.',provider:{'@id':'https://sst-studio-seven.vercel.app/#organization'},areaServed:{'@type':'Country',name:'Sri Lanka'}}}/>
+  return <><PageSeoJsonLd path="/piercing" name="Body, Ear, Nose & Face Piercing" description="Explore professional body, ear, nose and face piercing services at Southern Star Tattoo in Sri Lanka." entity={{'@type':'Service',name:'Body piercing services',serviceType:'Body piercing',description:'Piercing consultations and body piercing services at Southern Star Tattoo studios in Hikkaduwa and Kadawatha.',provider:{'@id':absoluteUrl('/#organization')},areaServed:{'@type':'Country',name:'Sri Lanka'}}}/>
     <section className="shell collection">
       <div className="collection-head heading-row"><div className="heading-title"><TwoLineTitle lines={["Pick your piercing.","Make it yours."]}/></div><HeadingCopy description="Compare placements across ear, nose, face and body. Find the detail you like, then talk it through with our piercer." href="#piercing-studios" cta="Find a piercing studio"/></div>
       <PiercingGuide/>
