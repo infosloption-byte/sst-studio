@@ -1028,3 +1028,17 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .aftercare-step-card p{font-size:.88rem;line-height:1.65;color:var(--muted)}
 @media(max-width:900px){.aftercare-steps{grid-template-columns:minmax(0,1fr);gap:1.8rem}.aftercare-steps .aftercare-section-heading{position:static}}
 @media(max-width:600px){.aftercare-step-grid{grid-template-columns:minmax(0,1fr)}.aftercare-step-card{min-height:0}}
+
+/* Branded page loader */
+.brand-loader{display:grid;place-content:center;justify-items:center;gap:1.1rem;background:var(--black);color:var(--white);text-align:center}
+.brand-loader.is-intro{position:fixed;inset:0;z-index:200;transition:opacity .4s ease,visibility .4s}
+.brand-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.brand-loader-mark img{display:block;width:clamp(90px,22vw,120px);height:auto;animation:loader-pulse 1.4s ease-in-out infinite}
+.brand-loader p{font-weight:850;font-size:1rem;letter-spacing:.14em;line-height:1.3}
+.brand-loader small{display:block;font-size:.66rem;letter-spacing:.34em;color:var(--muted)}
+.brand-loader-bar{position:relative;width:140px;height:2px;background:var(--line);overflow:hidden}
+.brand-loader-bar:after{content:'';position:absolute;inset:0 60% 0 0;background:var(--red);animation:loader-bar 1.1s ease-in-out infinite}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes loader-pulse{0%,100%{opacity:.7;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
+@keyframes loader-bar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){.brand-loader-bar:after{inset:0}}

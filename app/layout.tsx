@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Navigation } from './navigation';
+import { IntroLoader } from './intro-loader';
 import { SocialIconLinks } from './social-icons';
 import { socialLinks, threads, studios, whatsapp } from './studio';
 import { SeoJsonLd } from './seo-json-ld';
@@ -54,6 +55,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en"><body>
     <SeoJsonLd />
+    <IntroLoader />
     <a className="skip" href="#main">Skip to content</a>
     <Navigation />
     <main id="main">{children}</main>
