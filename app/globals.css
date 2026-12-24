@@ -869,11 +869,6 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .aftercare-section-heading h2{font-size:clamp(3rem,5.6vw,5.8rem);margin:.8rem 0 1rem}
 .aftercare-section-heading h2 span,.aftercare-healing h2 span,.aftercare-sun h2 span,.aftercare-contact h2 span{color:var(--red)}
 .aftercare-section-heading>p:last-child{max-width:38ch;color:var(--muted);line-height:1.7}
-.aftercare-step-list{border-top:1px solid var(--line)}
-.aftercare-step{display:grid;grid-template-columns:42px 1fr;gap:1.1rem;padding:1.45rem 0;border-bottom:1px solid var(--line)}
-.aftercare-number{color:var(--red);font-weight:800;font-size:.82rem;letter-spacing:.12em;padding-top:.25rem}
-.aftercare-step h3{font-size:clamp(1.8rem,3vw,2.8rem);margin-bottom:.65rem}
-.aftercare-step p{color:var(--muted);line-height:1.8;max-width:68ch}
 .aftercare-donts{background:#e8e4db;color:#111;padding-block:clamp(3rem,7vw,6rem)}
 .aftercare-donts .eyebrow,.aftercare-donts .aftercare-section-heading>p:last-child{color:#5e5953}
 .aftercare-donts .aftercare-section-heading h2 span{color:#a34f4b}
@@ -912,8 +907,6 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
  .aftercare-steps,.aftercare-donts-inner,.aftercare-healing,.aftercare-contact-heading{grid-template-columns:minmax(0,1fr);gap:1.5rem}
  .aftercare-contact .location-grid{grid-template-columns:minmax(0,1fr)}
  .aftercare-intro>p:last-child{font-size:1rem}
- .aftercare-step{grid-template-columns:32px 1fr;gap:.8rem}
- .aftercare-step h3{font-size:2rem}
 }
 
 
@@ -1017,3 +1010,21 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .desktop-nav a,.nav-actions a,.menu-button{white-space:nowrap}
 @media(min-width:761px) and (max-width:1000px){.header .desktop-nav,.header .nav-actions{gap:.8rem}.header .desktop-nav a,.header .nav-actions a,.header .menu-button{font-size:.84rem;letter-spacing:.04em}}
 @media(min-width:761px) and (max-width:880px){.header .book-link{display:none}.header .desktop-nav{gap:.6rem}}
+
+/* Aftercare "should do": same sticky heading and card grid as the "shouldn't" section, on black */
+.aftercare-steps{align-items:start}
+.aftercare-steps .aftercare-section-heading{position:sticky;top:7rem}
+.aftercare-steps-stamp{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.aftercare-steps-stamp>span{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid var(--red);border-radius:50%;font-size:1.5rem;color:var(--red)}
+.aftercare-steps-stamp p{font-size:.86rem;line-height:1.5;color:var(--muted)}
+.aftercare-steps-stamp strong{font-size:1rem;color:var(--white);text-transform:uppercase;letter-spacing:.06em}
+.aftercare-step-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.aftercare-step-card{min-height:205px;padding:1.25rem 1.3rem 1.4rem;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease}
+.aftercare-step-card:hover{transform:translateY(-4px);border-color:var(--red)}
+.aftercare-step-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.aftercare-step-card-top span:first-child{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.aftercare-step-card-top span:last-child{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--red);border-radius:50%;color:var(--red);font-size:.85rem;line-height:1}
+.aftercare-step-card h3{font:800 clamp(1.45rem,2vw,2rem)/1.05 var(--display);text-transform:uppercase;margin-bottom:.65rem}
+.aftercare-step-card p{font-size:.88rem;line-height:1.65;color:var(--muted)}
+@media(max-width:900px){.aftercare-steps{grid-template-columns:minmax(0,1fr);gap:1.8rem}.aftercare-steps .aftercare-section-heading{position:static}}
+@media(max-width:600px){.aftercare-step-grid{grid-template-columns:minmax(0,1fr)}.aftercare-step-card{min-height:0}}
