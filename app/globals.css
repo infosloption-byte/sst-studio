@@ -1042,3 +1042,11 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 @keyframes loader-pulse{0%,100%{opacity:.7;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
 @keyframes loader-bar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 @media(prefers-reduced-motion:reduce){.brand-loader-bar:after{inset:0}}
+
+/* Reviews page: rating panel stays in view while the cards scroll, three cards per row */
+.reviews-overview{grid-template-columns:minmax(230px,.62fr) minmax(0,2fr)}
+.reviews-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:901px) and (min-height:640px){.reviews-overview>.rating-panel{position:sticky;top:1.5rem}}
+@media(max-width:1100px){.reviews-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.reviews-overview{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.reviews-card-grid{grid-template-columns:minmax(0,1fr)}}
