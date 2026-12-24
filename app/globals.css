@@ -1012,3 +1012,8 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
  .booking-choice{min-height:120px;padding:.9rem}
  .booking-flow-actions>.button{gap:1rem}
 }
+
+/* Larger, unwrapped header text on narrow desktops and tablets */
+.desktop-nav a,.nav-actions a,.menu-button{white-space:nowrap}
+@media(min-width:761px) and (max-width:1000px){.header .desktop-nav,.header .nav-actions{gap:.8rem}.header .desktop-nav a,.header .nav-actions a,.header .menu-button{font-size:.84rem;letter-spacing:.04em}}
+@media(min-width:761px) and (max-width:880px){.header .book-link{display:none}.header .desktop-nav{gap:.6rem}}
