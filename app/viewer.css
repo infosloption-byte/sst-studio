@@ -33,9 +33,11 @@
 .sst-slide:has(.sst-photo img) .sst-arrow.left{left:max(12px,calc((100% - (100dvh - 150px)*var(--media-ratio))/2))}
 .sst-slide:has(.sst-photo img) .sst-arrow.right{right:max(12px,calc((100% - (100dvh - 150px)*var(--media-ratio))/2))}
 .sst-slide:has(iframe,video) .sst-head,.sst-slide:has(iframe,video) .sst-foot{width:min(100%,calc((100dvh - 220px)*1.7778))}
-.sst-action{padding:10px 18px;background:var(--white);color:#151212;font-weight:750;border-radius:3px;min-height:44px;display:flex;align-items:center}
+.sst-project{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #fff2;border-radius:50%;background:#211f1ef0;color:white;text-decoration:none}
+.sst-project svg{width:21px;height:21px}
+.sst-project:hover,.sst-project:focus-visible{background:#453938}
 .sst-foot .sst-tools{justify-content:end}
-.sst-action,.sst-credit{margin-right:auto}
+.sst-credit{margin-right:auto}
 .sst-credit{display:block;width:fit-content;margin-top:6px;color:#c1b9b4;font-size:.78rem}
 .sst-credit:hover,.sst-stage a{text-decoration:underline}
 .sst-copy,.sst-foot [role=status]{margin-bottom:6px}
