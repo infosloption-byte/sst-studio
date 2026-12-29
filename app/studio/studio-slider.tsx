@@ -5,9 +5,9 @@ import {useEffect,useRef,useState} from 'react';
 const slides=[
   {src:'/work/studio-interior.webp',branch:'Hikkaduwa',alt:'Tattoo beds and wall art inside the Hikkaduwa studio'},
   {src:'/studio/hikkaduwa-entrance.webp',branch:'Hikkaduwa',alt:'Street entrance of the Hikkaduwa tattoo and piercing studio',position:'50% 25%'},
-  {src:'/studio/kadawatha-studio.webp',branch:'Kadawatha',alt:'Tattoo bed and seating inside the Kadawatha studio'},
-  {src:'/studio/kadawatha-lounge.webp',branch:'Kadawatha',alt:'Lounge area of the Kadawatha studio'},
-  {src:'/studio/kadawatha-building.webp',branch:'Kadawatha',alt:'Southern Star Tattoo sign on the Kadawatha studio building',position:'50% 30%'},
+  {src:'/studio/kadawatha-studio-hd.webp',branch:'Kadawatha',alt:'Tattoo bed and seating inside the Kadawatha studio'},
+  {src:'/studio/kadawatha-lounge-hd.webp',branch:'Kadawatha',alt:'Lounge area of the Kadawatha studio'},
+  {src:'/studio/kadawatha-building-hd.webp',branch:'Kadawatha',alt:'Southern Star Tattoo sign on the Kadawatha studio building',position:'50% 30%'},
 ];
 
 export function StudioSlider(){
