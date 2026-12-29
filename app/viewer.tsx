@@ -221,11 +221,11 @@ function SlideView({item,index,count,stories,projects,muted,setMuted,move,onClos
       {notice&&<div role="status">{notice}</div>}
       {fallback&&<div className="sst-copy"><input aria-label="Copy link" readOnly onFocus={e=>e.target.select()} value={new URL(href,location.origin).href}/><button aria-label="Dismiss link" onClick={()=>setFallback(false)}><Icon name="close"/></button></div>}
       <div className="sst-tools">
+        {'source' in item&&<a className="sst-credit" target="_blank" rel="noopener noreferrer" href={item.source.href}>{video?'Watch on YouTube':'Photo · '+item.source.name} ↗</a>}
         {projects&&<Link className="sst-project" href={href} onClick={onClose} aria-label={action} title={action}><Icon name="project"/></Link>}
         <button aria-label={'Like this '+noun} aria-pressed={loved} onClick={like}><Icon name="heart" fill={loved}/></button>
         <button aria-label={'Share '+noun} onClick={share}><Icon name="share"/></button>
       </div>
-      {'source' in item&&<a className="sst-credit" target="_blank" rel="noopener noreferrer" href={item.source.href}>{video?'Watch on YouTube':'Photo · '+item.source.name} ↗</a>}
     </div>
   </div>
 }
