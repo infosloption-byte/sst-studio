@@ -38,7 +38,7 @@
 .sst-project:hover,.sst-project:focus-visible{background:#453938}
 .sst-foot .sst-tools{justify-content:end}
 .sst-credit{margin-right:auto}
-.sst-credit{display:block;width:fit-content;margin-top:6px;color:#c1b9b4;font-size:.78rem}
+.sst-credit{display:block;flex:1;min-width:0;width:fit-content;margin-top:0;color:#c1b9b4;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
 .sst-credit:hover,.sst-stage a{text-decoration:underline}
 .sst-copy,.sst-foot [role=status]{margin-bottom:6px}
 .sst-copy input{width:100%;min-width:0}
