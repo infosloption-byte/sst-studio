@@ -55,11 +55,11 @@
  .sst-slide:has(video,iframe) .sst-arrow.left{left:12px}
  .sst-slide:has(video,iframe) .sst-arrow.right{left:62px}
  .sst-slide:has(video,iframe) .sst-foot{padding-bottom:calc(52px + max(12px,env(safe-area-inset-bottom)))}
- .sst-slide:has(video,iframe) .sst-credit{position:absolute;right:14px;bottom:calc(12px + max(12px,env(safe-area-inset-bottom)))}
+
 }
 @media(max-height:500px) and (min-width:681px){
  .sst-head,.sst-foot{padding-block:4px}
  .sst-track{margin-bottom:3px}
- .sst-foot .sst-credit{position:absolute;bottom:16px;left:48%}
+
  .sst-stage iframe,.sst-stage video{width:min(100%,460px)}
 }
