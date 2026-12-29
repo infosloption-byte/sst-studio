@@ -85,7 +85,7 @@ function SlideView({item,index,count,stories,projects,muted,setMuted,move,onClos
   const [failed,fail]=useState(false),[loaded,ready]=useState(!item.src);
   const bar=useRef<HTMLElement>(null), movie=useRef<HTMLVideoElement>(null),frame=useRef<HTMLIFrameElement>(null);
   const player=useRef<Player|null>(null);
-  const photo=useRef<HTMLDivElement>(null);
+  const photo=useRef<HTMLDivElement>(null),stage=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const el=photo.current;
     if(el){el.scrollLeft=(el.scrollWidth-el.clientWidth)/2;el.scrollTop=(el.scrollHeight-el.clientHeight)/2}
@@ -201,7 +201,7 @@ function SlideView({item,index,count,stories,projects,muted,setMuted,move,onClos
         <button aria-label={'Close '+noun} onClick={onClose}><Icon name="close"/></button>
       </div>
     </div>
-    <div className="sst-stage" onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
+    <div className="sst-stage" ref={stage} onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
       {failed?<p>Media unavailable. {item.kind==='video'&&<a href={item.source.href} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>}</p>
       :item.kind==='video'?<iframe ref={frame} title={item.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" src={'https://www.youtube-nocookie.com/embed/'+item.youtubeId+'?enablejsapi=1&playsinline=1&rel=0&origin='+encodeURIComponent(location.origin)}/>
       :item.kind==='movie'?<video playsInline controls muted={muted} poster={item.src} ref={movie} src={item.movie}
@@ -212,7 +212,7 @@ function SlideView({item,index,count,stories,projects,muted,setMuted,move,onClos
       :item.kind==='note'?<div className="sst-note">{item.src&&<Image src={item.src} width={180} height={180} alt={item.alt} onLoad={()=>ready(true)} onError={()=>ready(true)}/>}<p>{item.copy}</p></div>
       :<div ref={photo} className={'sst-photo'+(zoom?' zoomed':'')} onDoubleClick={()=>setZoom(!zoom)}
         onMouseDown={()=>hold(true)} onMouseUp={()=>hold(false)} onMouseLeave={()=>hold(false)}>
-        <div><Image fill sizes="100vw" src={item.src} alt={item.alt} draggable={false} unoptimized onLoad={()=>ready(true)} onError={()=>fail(true)}/></div>
+        <div><Image fill sizes="100vw" src={item.src} alt={item.alt} draggable={false} unoptimized onLoad={e=>{ready(true);const img=e.currentTarget;if(img.naturalWidth&&img.naturalHeight)stage.current?.style.setProperty('--media-ratio',String(img.naturalWidth/img.naturalHeight))}} onError={()=>fail(true)}/></div>
       </div>}
     </div>
     {count>1&&<>{([-1,1]).map(d=><button key={d} className={'sst-arrow '+(d<0?'left':'right')} aria-label={(d<0?'Previous ':'Next ')+noun} onClick={()=>move(d)}><Icon name={d<0?'prev':'next'}/></button>)}</>}
