@@ -28,6 +28,12 @@ test('public routes, image URLs, response headers, metadata and JSON-LD',async t
     assert.equal(new URL(html.match(/property="og:url" content="([^"]+)"/)[1]).href,href);
     assert.ok(html.includes('name="twitter:image"'));
     const graph=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].flatMap(m=>JSON.parse(m[1])['@graph']);
+    if(pathname.startsWith('/work/clip-')){
+      const video=graph.find(n=>n['@type']==='VideoObject');
+      assert.ok(video?.name && video.thumbnailUrl && video.embedUrl);
+      assert.match(video.uploadDate,/^\d{4}-\d{2}-\d{2}$/);
+      assert.equal(new Date(video.uploadDate).toISOString().slice(0,10),video.uploadDate);
+    }
     const ids=new Set(graph.map(node=>node['@id']));
     assert.equal(ids.size,graph.length);
     for(const node of graph) {
@@ -40,6 +46,8 @@ test('public routes, image URLs, response headers, metadata and JSON-LD',async t
     for(const b of branches){
       assert.ok(b.address.streetAddress && b.name.includes(b.address.addressLocality));
       assert.equal(b.address.addressCountry,'LK');
+      assert.equal(b.address.postalCode,b.address.addressLocality==='Hikkaduwa'?'80240':'11850');
+      assert.equal(b.priceRange,'US$10+');
       assert.match(b.telephone,/^\+94\d{9}$/);
       assert.equal(new URL(b.image).origin,origin);
       if(pathname==='/studio') assert.ok(html.includes('id="'+new URL(b.url).hash.slice(1)+'"'));

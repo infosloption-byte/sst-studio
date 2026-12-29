@@ -1,4 +1,4 @@
-import { email, socialLinks, studios } from './studio';
+import { email, socialLinks, studios, tattooPriceRange } from './studio';
 import { absoluteUrl, siteName } from './seo';
 
 const graph = {
@@ -32,12 +32,13 @@ const graph = {
       telephone: '+' + studio.number,
       email,
       hasMap: studio.map,
+      priceRange: tattooPriceRange,
       address: {
         '@type': 'PostalAddress',
         streetAddress: studio.address[0]+(studio.name==='Hikkaduwa'?', Pannamgoda':''),
         addressLocality: studio.name === 'Hikkaduwa' ? 'Hikkaduwa' : 'Kadawatha',
         addressRegion: studio.name === 'Hikkaduwa' ? 'Southern Province' : 'Western Province',
-        ...(studio.name === 'Kadawatha' ? { postalCode: '11850' } : {}),
+        postalCode: studio.postalCode,
         addressCountry: 'LK',
       },
       parentOrganization: { '@id': absoluteUrl('/#organization') },

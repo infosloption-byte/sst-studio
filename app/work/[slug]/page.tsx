@@ -57,7 +57,7 @@ export default async function Project({params}:Props){
     <nav className="detail-breadcrumb" aria-label="Breadcrumb"><Link href="/work">← All work</Link><span aria-hidden="true">/</span><span aria-current="page">{item.title}</span></nav>
     <header className="detail-heading heading-row">
       <div className="heading-title"><TwoLineTitle lines={lines}/></div>
-      <HeadingCopy description={item.kind==='photo'?item.alt+'.':'Explore this tattoo in motion from the official Southern Star Tattoo video channel.'} href={primary?'/tattoo#'+primary.id:'/tattoo'} cta={'Explore '+item.category.toLowerCase()}/>
+      <HeadingCopy description={item.kind==='photo'?item.alt+'.':'Published on the Southern Star Tattoo YouTube channel on '+new Date(item.uploadDate).toLocaleDateString('en-GB',{dateStyle:'long',timeZone:'UTC'})+'.'} href={primary?'/tattoo#'+primary.id:'/tattoo'} cta={'Explore '+item.category.toLowerCase()}/>
     </header>
     <section className="detail-showcase" aria-label="Featured tattoo">
       <DetailMedia item={item}/>

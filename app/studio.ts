@@ -8,16 +8,19 @@ export const socialLinks = [
 export const threads = 'https://www.threads.com/@southernstartattoo_';
 export const email = 'info.southernstartattoo@gmail.com';
 
+export const tattooPriceRange = 'US$10+';
+export const tattooPricing = 'Tattoos start at US$10 at both studios. Your final quote depends on the design, size and technique.';
+
 export const studios = [
   {
-    name: 'Hikkaduwa',
-    address: ['327, Galle Road', 'Pannamgoda, Hikkaduwa', 'Sri Lanka'],
+    name: 'Hikkaduwa', postalCode: '80240',
+    address: ['327, Galle Road', 'Pannamgoda, Hikkaduwa 80240', 'Sri Lanka'],
     map: 'https://maps.app.goo.gl/8hCJ8diwsXh75JFq5',
     number: '94771049485',
     displayPhone: '+94 77 104 9485',
   },
   {
-    name: 'Kadawatha',
+    name: 'Kadawatha', postalCode: '11850',
     address: ['175/6/C/2 New Kandy Road', 'Kadawatha 11850', 'Sri Lanka'],
     map: 'https://maps.app.goo.gl/wpBDTMgpb7RjnheC8',
     number: '94771047735',

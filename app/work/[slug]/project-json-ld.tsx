@@ -6,7 +6,7 @@ export function ProjectJsonLd({item}:{item:PortfolioMedia}){
   const description=item.kind==='photo' ? item.alt : item.title+' — tattoo video from '+siteName+' in Sri Lanka.';
   const media=item.kind==='video' ? {
     '@type':'VideoObject','@id':url+'#video',name:item.title,description,
-    thumbnailUrl:absoluteUrl(item.src),embedUrl:'https://www.youtube-nocookie.com/embed/'+item.youtubeId,
+    uploadDate:item.uploadDate,thumbnailUrl:absoluteUrl(item.src),embedUrl:'https://www.youtube-nocookie.com/embed/'+item.youtubeId,
     url:item.source.href,publisher:{'@id':absoluteUrl('/#organization')},inLanguage:'en',
   } : {
     '@type':'ImageObject','@id':url+'#image',name:item.title,caption:item.alt,description,

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { styles } from './styles-data';
-import { studios, whatsapp } from './studio';
+import { studios, whatsapp, tattooPricing } from './studio';
 import { HeadingCopy, SectionHeading } from './components';
 
 export function Flash(){
@@ -49,6 +49,7 @@ export function SessionProcess(){
 }
 
 const questions=[
+  ['How much does a tattoo cost?', tattooPricing],
   ['What should I send for a quote?', 'Tell us the subject, approximate size in centimetres, placement and preferred studio. Attach reference images in WhatsApp and point out what you like about each one.'],
   ['Do I need a finished drawing?', 'A few words or a rough sketch are enough to start. Tell us which details matter most and what you would like to leave to the artist.'],
   ['Can I plan a visit while travelling?', 'Share your arrival and departure dates along with your preferred location. Check availability with the team before making travel plans around a session.'],

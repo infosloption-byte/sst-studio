@@ -1,5 +1,6 @@
 import {PageSeoJsonLd} from '../page-seo-json-ld';
 import {pageMetadata} from '../seo';
+import {tattooPricing} from '../studio';
 import Link from 'next/link';
 import {PageHeading,Locations} from '../components';
 import {StudioSlider} from './studio-slider';
@@ -63,7 +64,7 @@ export default function Studio(){
       <div className="shell">
         <div className="studio-location-heading">
           <div><p className="eyebrow">Find your Southern Star studio</p><h2>Two locations.<br/><span>One shared passion.</span></h2></div>
-          <p>Visit us in Hikkaduwa or Kadawatha. Contact your preferred location to discuss your idea and arrange a consultation.</p>
+          <p>{tattooPricing} Contact your preferred studio for a quote.</p>
         </div>
         <Locations/>
       </div>
