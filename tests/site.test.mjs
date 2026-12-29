@@ -24,8 +24,8 @@ test('public routes, image URLs, response headers, metadata and JSON-LD',async t
     assert.equal(res.headers.get('x-content-type-options'),'nosniff');
     assert.match(res.headers.get('content-security-policy')||'',/frame-ancestors 'self'/);
     const html=await res.text();
-    assert.ok(html.includes('rel="canonical" href="'+href+'"'));
-    assert.ok(html.includes('property="og:url" content="'+href+'"'));
+    assert.equal(new URL(html.match(/rel="canonical" href="([^"]+)"/)[1]).href,href);
+    assert.equal(new URL(html.match(/property="og:url" content="([^"]+)"/)[1]).href,href);
     assert.ok(html.includes('name="twitter:image"'));
     const graph=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)].flatMap(m=>JSON.parse(m[1])['@graph']);
     const ids=new Set(graph.map(node=>node['@id']));
