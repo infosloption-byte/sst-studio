@@ -8,31 +8,13 @@ const BagIcon=()=><svg viewBox="0 0 24 24" width="22" height="22" fill="none" st
 const emptyDetails={name:'',phone:'',address:'',city:'',notes:''};
 
 export function CartButton(){
-  const {lines,count,totalText,open}=useCart();
-  const [peek,setPeek]=useState(false);
-  const wrap=useRef<HTMLDivElement>(null);
+  const {count,open}=useCart();
   const path=usePathname();
 
-  useEffect(()=>{setPeek(false);setDrawer(false)},[path]);
-  useEffect(()=>{
-    if(!peek)return;
-    const outside=(e:PointerEvent)=>{if(!wrap.current?.contains(e.target as Node))setPeek(false)};
-    const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')setPeek(false)};
-    document.addEventListener('pointerdown',outside);document.addEventListener('keydown',escape);
-    return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)};
-  },[peek]);
+  useEffect(()=>{setDrawer(false)},[path]);
 
-  return <div className="cart" ref={wrap}>
-    <button type="button" className="cart-button" aria-label={`Cart, ${count} item${count===1?'':'s'}`} aria-expanded={peek} onClick={()=>setPeek(!peek)}><BagIcon/>{count>0&&<span className="cart-badge">{count}</span>}</button>
-    {peek&&<button type="button" className="cart-peek" onClick={()=>{setPeek(false);setDrawer(true)}}>
-      <span className="cart-peek-title">Your cart ({count})</span>
-      {lines.length?<>
-        {lines.slice(0,3).map(l=><span className="cart-peek-line" key={l.id+l.option}><span>{l.quantity} × {findProduct(l.id).name}{l.option&&` (${l.option})`}</span></span>)}
-        {lines.length>3&&<span className="cart-peek-more">+ {lines.length-3} more</span>}
-        <span className="cart-peek-total"><span>Total</span><strong>{totalText}</strong></span>
-      </>:<span className="cart-peek-more">Your cart is empty.</span>}
-      <span className="cart-peek-open">Open cart →</span>
-    </button>}
+  return <div className="cart">
+    <button type="button" className="cart-button" aria-label={`Open cart, ${count} item${count===1?'':'s'}`} aria-haspopup="dialog" aria-expanded={open} onClick={()=>setDrawer(true)}><BagIcon/>{count>0&&<span className="cart-badge">{count}</span>}</button>
     <CartDrawer open={open}/>
   </div>
 }

@@ -1106,16 +1106,10 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .shop-quantity button{width:40px;height:40px;background:none;border:1px solid var(--line);color:var(--white);cursor:pointer}
 .shop-jump{display:flex;position:fixed;z-index:20;right:1.2rem;bottom:1.2rem;gap:1.5rem;justify-content:space-between;cursor:pointer;box-shadow:0 8px 30px #000a}
 
-/* Cart icon and summary drop-down */
+/* Cart icon */
 .cart{position:relative}
 .cart-button{position:relative;display:grid;place-items:center;width:46px;height:46px;background:none;border:1px solid var(--line);color:var(--white);cursor:pointer}
 .cart-badge{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:var(--black);font-size:.68rem;font-weight:850;line-height:20px;text-align:center}
-.cart-peek{position:absolute;z-index:60;top:calc(100% + .6rem);right:0;width:min(300px,calc(100vw - 2rem));display:flex;flex-direction:column;gap:.55rem;padding:1.1rem;text-align:left;background:var(--panel);color:var(--white);border:1px solid var(--line);border-top:3px solid var(--red);box-shadow:0 16px 40px #000b;cursor:pointer;font:inherit}
-.cart-peek-title{font:800 1.4rem/1 var(--display);text-transform:uppercase}
-.cart-peek-line{font-size:.84rem;line-height:1.4}
-.cart-peek-more{font-size:.8rem;color:var(--muted)}
-.cart-peek-total{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:.7rem;font-size:.86rem}
-.cart-peek-open{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
 
 /* Cart drawer */
 .drawer{margin:0 0 0 auto;padding:0;width:min(440px,100%);max-width:100%;height:100dvh;max-height:100dvh;border:0;border-left:1px solid var(--line);background:var(--panel);color:var(--white)}
@@ -1185,6 +1179,6 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 @media(min-width:761px) and (max-width:1180px){.header .nav-actions{gap:.6rem}}
 @media(min-width:761px) and (max-width:1060px){.header .book-link{display:none}}
 @media(prefers-reduced-motion:reduce){.drawer[open]{animation:none}}
-/* the drawer is closed by default; phones anchor the cart summary to the header edge */
+/* the drawer is closed by default */
 .drawer:not([open]){display:none}
-@media(max-width:640px){.header-inner{position:relative}.header .cart{position:static}.header .cart-peek{top:calc(100% - .4rem)}.shop{padding-bottom:6rem}}
+@media(max-width:640px){.shop{padding-bottom:6rem}}
