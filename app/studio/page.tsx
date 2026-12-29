@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type {Metadata} from 'next';
 import {PageHeading,Locations} from '../components';
+import {StudioSlider} from './studio-slider';
 
 export const metadata:Metadata={title:'Tattoo Studios in Hikkaduwa & Kadawatha',description:'Discover Southern Star Tattoo, established in 2010. Explore our tattoo culture, experienced artists and studio locations in Hikkaduwa and Kadawatha, Sri Lanka.',alternates:{canonical:'/studio'}};
 
@@ -26,9 +26,7 @@ export default function Studio(){
     </section>
 
     <section className="studio-culture shell">
-      <div className="studio-culture-image">
-        <Image src="/work/studio-interior.webp" alt="Interior of a Southern Star Tattoo studio" fill sizes="(max-width: 980px) 100vw, 56vw"/>
-      </div>
+      <StudioSlider/>
       <div className="studio-culture-copy">
         <p className="eyebrow">A space for creativity</p>
         <h2>A little world of tattoo culture.</h2>
