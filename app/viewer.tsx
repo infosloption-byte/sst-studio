@@ -15,6 +15,7 @@ const paths={
   muted:'M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6',
   heart:'M12 21 3.5 12.3C-2 5 7 0 12 6c5-6 14-1 8.5 6.3Z',
   share:'M3 10 21 3l-6 18-4-8-8-3Zm8 3L21 3',
+  project:'M7 17 17 7M7 7h10v10',
   zoom:'M16 16l6 6M7 10h6M10 7v6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
   fit:'M16 16l6 6M7 10h6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0'
 };
@@ -220,7 +221,7 @@ function SlideView({item,index,count,stories,projects,muted,setMuted,move,onClos
       {notice&&<div role="status">{notice}</div>}
       {fallback&&<div className="sst-copy"><input aria-label="Copy link" readOnly onFocus={e=>e.target.select()} value={new URL(href,location.origin).href}/><button aria-label="Dismiss link" onClick={()=>setFallback(false)}><Icon name="close"/></button></div>}
       <div className="sst-tools">
-        {projects&&<Link className="sst-action" href={href} onClick={onClose}>{action} ↗</Link>}
+        {projects&&<Link className="sst-project" href={href} onClick={onClose} aria-label={action} title={action}><Icon name="project"/></Link>}
         <button aria-label={'Like this '+noun} aria-pressed={loved} onClick={like}><Icon name="heart" fill={loved}/></button>
         <button aria-label={'Share '+noun} onClick={share}><Icon name="share"/></button>
       </div>
