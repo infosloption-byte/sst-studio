@@ -7,6 +7,7 @@ const staticRoutes: Array<{path:string;priority:number;changeFrequency:MetadataR
   {path:'/work',priority:0.9,changeFrequency:'weekly'},
   {path:'/tattoo',priority:0.8,changeFrequency:'monthly'},
   {path:'/piercing',priority:0.8,changeFrequency:'monthly'},
+  {path:'/shop',priority:0.7,changeFrequency:'weekly'},
   {path:'/booking',priority:0.8,changeFrequency:'monthly'},
   {path:'/studio',priority:0.7,changeFrequency:'monthly'},
   {path:'/artists',priority:0.7,changeFrequency:'monthly'},
