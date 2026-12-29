@@ -1,11 +1,8 @@
-import type {Metadata} from 'next';
+import {PageSeoJsonLd} from '../page-seo-json-ld';
+import {pageMetadata} from '../seo';
 import {PageHeading,Locations} from '../components';
 
-export const metadata:Metadata={
-  title:'Tattoo Aftercare Guide',
-  description:'Read Southern Star Tattoo’s general guide to new tattoo care, gentle cleaning, healing, what to avoid, warning signs and long-term sun protection.',
-  alternates:{canonical:'/aftercare'}
-};
+export const metadata=pageMetadata("/aftercare", "Tattoo Aftercare Guide", "Read Southern Star Tattoo’s general guide to new tattoo care, gentle cleaning, healing, what to avoid, warning signs and long-term sun protection.", "/work/lotus.webp");
 
 const steps=[
   {number:'01',title:'Keep the covering on as advised',body:'Your artist will choose a suitable covering for your tattoo and explain when and how to remove it. Different dressings have different wear times. Follow the exact instructions you were given; do not remove or replace a second-skin style film early unless your artist tells you to, or it leaks, becomes uncomfortable or causes a reaction.'},
@@ -32,6 +29,7 @@ const sunCare=[
 ];
 export default function Aftercare(){
  return <>
+    <PageSeoJsonLd path="/aftercare" name={metadata.title} description={metadata.description}/>
   <PageHeading label="Your tattoo · Aftercare guide" title={["Fresh ink.","Care that lasts."]} description="Your tattoo is fresh artwork and healing skin. A little care, consistency and patience will help protect it while it heals." href="#aftercare-studios" cta="Contact your studio"/>
   <section className="aftercare-intro shell">
    <div className="aftercare-intro-heading"><p className="eyebrow">Before you begin · A note from our artists</p><h2>Good aftercare<br/><span>starts with you.</span></h2></div>

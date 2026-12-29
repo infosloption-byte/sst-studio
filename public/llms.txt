@@ -18,6 +18,9 @@
 - [Reviews](https://sst-studio-seven.vercel.app/reviews): Review highlights and links to the Google listing.
 - [Booking and contact](https://sst-studio-seven.vercel.app/booking): Submit an appointment request for studio follow-up.
 
+- [Shop](https://sst-studio-seven.vercel.app/shop): Studio merchandise, jewellery and aftercare products.
+- [Journal](https://sst-studio-seven.vercel.app/journal): Tattoo ideas and consultation preparation.
+
 ## Studio locations
 
 ### Hikkaduwa

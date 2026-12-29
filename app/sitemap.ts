@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { portfolioMedia } from './portfolio-media';
-import { siteUrl } from './seo';
+import { siteUrl, absoluteUrl } from './seo';
 
 const staticRoutes: Array<{path:string;priority:number;changeFrequency:MetadataRoute.Sitemap[number]['changeFrequency']}> = [
   {path:'/',priority:1,changeFrequency:'weekly'},
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url:siteUrl+'/work/'+item.id,
     priority:0.6,
     changeFrequency:'yearly',
-    images:[siteUrl+item.src],
+    images:[absoluteUrl(item.src)],
   }));
   return [...pages,...projects];
 }

@@ -1,12 +1,14 @@
+import {PageSeoJsonLd} from '../page-seo-json-ld';
+import {pageMetadata} from '../seo';
 import Link from 'next/link';
-import type {Metadata} from 'next';
 import {PageHeading,Locations} from '../components';
 import {StudioSlider} from './studio-slider';
 
-export const metadata:Metadata={title:'Tattoo Studios in Hikkaduwa & Kadawatha',description:'Discover Southern Star Tattoo, established in 2010. Explore our tattoo culture, experienced artists and studio locations in Hikkaduwa and Kadawatha, Sri Lanka.',alternates:{canonical:'/studio'}};
+export const metadata=pageMetadata("/studio", "Tattoo Studios in Hikkaduwa & Kadawatha", "Visit Southern Star Tattoo in Hikkaduwa on Galle Road or Kadawatha on New Kandy Road. Find directions and contact each tattoo and piercing studio.", "/studio/kadawatha-building-hd.webp");
 
 export default function Studio(){
   return <>
+    <PageSeoJsonLd path="/studio" name={metadata.title} description={metadata.description}/>
     <PageHeading
       label="Southern Star Tattoo · Est. 2010"
       title={["More than ink.","A culture."]}

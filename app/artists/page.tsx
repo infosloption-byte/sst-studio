@@ -1,4 +1,4 @@
-import type {Metadata} from 'next';
+import {pageMetadata} from '../seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import {PageHeading} from '../components';
@@ -6,7 +6,7 @@ import {instagram} from '../studio';
 import {PageSeoJsonLd} from '../page-seo-json-ld';
 import {absoluteUrl} from '../seo';
 
-export const metadata:Metadata={title:'Tattoo Artist Rukshan (Loku Malli)',description:'Meet Rukshan (Loku Malli), Master Artist at Southern Star Tattoo. Explore his tattoo and piercing experience since 2010 and national award recognition.',alternates:{canonical:'/artists'}};
+export const metadata=pageMetadata("/artists", "Tattoo Artist Rukshan (Loku Malli)", "Meet Rukshan (Loku Malli), Master Artist at Southern Star Tattoo. Explore his tattoo and piercing experience since 2010 and national award recognition.", "/artists/rukshan.webp");
 
 export default function Artists(){
   return <><PageSeoJsonLd path="/artists" name="Tattoo Artist Rukshan (Loku Malli)" description="Meet Rukshan (Loku Malli), Master Artist at Southern Star Tattoo, with tattooing and piercing experience since 2010." entity={{'@type':'Person',name:'Rukshan',alternateName:'Loku Malli',jobTitle:'Master Tattoo Artist',description:'National award-winning tattoo artist with experience in tattooing and piercing since 2010.',image:absoluteUrl('/artists/rukshan.webp'),knowsAbout:['Tattooing','Body piercing','Colour tattoo','Blackwork tattoo'],worksFor:{'@id':absoluteUrl('/#organization')}}}/>

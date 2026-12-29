@@ -1,17 +1,19 @@
-import type {Metadata} from 'next';
+import {PageSeoJsonLd} from '../page-seo-json-ld';
+import {pageMetadata} from '../seo';
 import Link from 'next/link';
 import { PageHeading } from '../components';
 import { RatingPanel, ReviewCard, ReviewDisclosure } from '../review-components';
 import { googleReviewsUrl } from '../review-data';
 import { loadReviews } from '../reviews-source';
 
-export const metadata:Metadata={title:'Client Reviews & Experiences',description:'Read client review highlights about tattoo and piercing experiences at Southern Star Tattoo. Visit the official Google listing for the full review information.',alternates:{canonical:'/reviews'}};
+export const metadata=pageMetadata("/reviews", "Hikkaduwa Tattoo Studio Reviews", "Read client review highlights about tattoo and piercing experiences at Southern Star Tattoo in Hikkaduwa. Visit the official Google listing for the full review information.", "/studio/hikkaduwa-entrance.webp");
 
 export default async function ReviewsPage({searchParams}:{searchParams:Promise<{pageToken?:string|string[]}>}){
   const {pageToken}=await searchParams;
   const token=typeof pageToken==='string'?pageToken:undefined;
   const data=await loadReviews(token);
   return <>
+    <PageSeoJsonLd path="/reviews" name={metadata.title} description={metadata.description}/>
     <PageHeading label="Southern Star Tattoo · Hikkaduwa" title={["Real people.","Real stories."]} description="Hear from our clients about their tattoo and piercing experiences. Explore ratings, feedback and stories shared on our Hikkaduwa Google listing." href={googleReviewsUrl} cta="See all reviews on Google"/>
     <section className="shell reviews-page" aria-label="Google reviews">
       <div className="reviews-overview"><RatingPanel data={data}/><div className="reviews-list">
