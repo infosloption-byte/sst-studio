@@ -68,6 +68,14 @@ export const work: Work[] = [
   {"id": "om-symbol", "title": "Om symbol", "alt": "Small black Om symbol at the back of the neck", "category": "Minimalist", "styles": ["Lettering"], "src": "/work/om-symbol.webp", "source": tripadvisor },
   {"id": "ornate-mask", "title": "Ornate mask", "alt": "Detailed black and grey decorative mask on an upper arm", "category": "Ornamental", "styles": ["Black & grey"], "src": "/work/ornate-mask.webp", "source": tripadvisor },
   {"id": "script-and-silhouette", "title": "Script & silhouette", "alt": "Script lettering and a seated silhouette on an arm", "category": "Lettering", "styles": ["Black & grey"], "src": "/work/script-and-silhouette.webp", "source": tripadvisor },
+  {
+    id: 'turtle-in-colour',
+    title: 'Turtle in colour',
+    alt: 'Rukshan with a client showing a blue sea turtle thigh tattoo beside its painted reference',
+    category: 'Realism',
+    src: '/artists/award-stage.webp',
+    source: {name:'Southern Star Tattoo',href:'/artists#artist-awards-title'},
+  },
 ];
 
 export const hero = {

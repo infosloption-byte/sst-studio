@@ -11,6 +11,7 @@ import {ProjectJsonLd} from './project-json-ld';
 type Props={params:Promise<{slug:string}>};
 
 const subtitle:Record<string,string>={
+  'turtle-in-colour':'From paper to skin.',
   'feather-linework':'In delicate detail.',
   'lion-and-eagle':'Through light and shadow.',
   'lotus':'In balanced lines.',
