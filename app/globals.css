@@ -1065,3 +1065,6 @@ h1.two-line-title,.collection-head h1.two-line-title,.page-heading .heading-titl
 .studio-slider-dots button:after{content:'';display:block;width:20px;height:3px;margin:auto;background:rgba(255,255,255,.45)}
 .studio-slider-dots button[aria-current=true]:after{background:var(--red)}
 @media(max-width:400px){.studio-slider-dots button{width:20px}.studio-slider-dots button:after{width:14px}.studio-slider-controls{gap:.35rem}}
+
+/* Branch phone numbers in the footer stand out */
+.footer .footer-studio>a[href^="tel:"]{font-size:1.4rem;font-weight:800;line-height:1.3;white-space:nowrap;margin-block:.35rem}
